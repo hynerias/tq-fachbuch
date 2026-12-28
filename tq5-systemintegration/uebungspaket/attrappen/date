@@ -1,0 +1,4 @@
+#!/bin/bash
+# Attrappe: stellt die Uhr auf den Tag in $HEUTE
+if [ -n "$HEUTE" ]; then exec /usr/bin/date -d "$HEUTE" "$@"; fi
+exec /usr/bin/date "$@"

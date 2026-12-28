@@ -1,0 +1,43 @@
+Übungspaket zum Fachbuch Fachinformatik, Teilqualifikation 5
+Fachrichtung Anwendungsentwicklung
+
+kap01 bis kap32        Beispiele aus dem Buch, nach Kapiteln geordnet
+pom.xml                Liste der Bibliotheken für alle Kapitel
+logback.xml            Einstellungen für das Protokoll
+
+Voraussetzung: JDK 25, zum Beispiel Eclipse Temurin.
+
+Einfache Beispiele (Kapitel 1 bis 15 und viele weitere):
+  java kap04/Bonmodell.java
+
+Beispiele mit Bibliotheken (ab Kapitel 16):
+  Einmalig alle Bibliotheken in den Ordner lib holen, dafür brauchen Sie Maven:
+    mvn dependency:copy-dependencies -DoutputDirectory=lib
+  Dann in den Ordner des Kapitels wechseln und starten:
+    cd kap24
+    java -cp "../lib/*:.:.." Suche.java
+  Unter Windows trennt ein Semikolon statt des Doppelpunkts:
+    java -cp "../lib/*;.;.." Suche.java
+
+Oberflächen (Kapitel 17 bis 23) starten genauso:
+    cd kap18
+    java -cp "../lib/*:.:.." BestellungStart.java
+
+Tests (Kapitel 28, 29 und 32) übersetzen und mit JUnit ausführen:
+    javac -d aus/kap28 -cp "lib/*" kap28/AktionTest.java
+    java -cp "lib/*" org.junit.platform.console.ConsoleLauncher execute -cp aus/kap28 --scan-classpath aus/kap28
+  Unter Kapitel 28 scheitern im RotTest zwei Fälle. Das ist Absicht:
+  Er zeigt den ersten Schritt von Red, Green, Refactor.
+
+Weitere absichtliche Fehler:
+  kap11/Aufkleber.java lässt sich nicht übersetzen. Der Compiler zeigt den Typfehler.
+
+Aktion.java (Kapitel 28), Entitaeten.java (Kapitel 25) und Verleihlogik.java
+(Kapitel 32) sind Bausteine und starten nicht allein. Die Beispiele, die sie
+benutzen, enthalten sie bereits.
+
+Die Datenbankbeispiele benutzen H2 im Arbeitsspeicher. Nach dem Ende sind die
+Daten weg. Sie brauchen keinen Datenbankserver.
+
+Alle Personen, Firmen und Vorgänge sind erfunden. Nutzen Sie die Dateien nur
+auf Übungssystemen. Lesen Sie jedes Programm, bevor Sie es starten.

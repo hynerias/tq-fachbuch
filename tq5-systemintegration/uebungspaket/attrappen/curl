@@ -1,0 +1,3 @@
+#!/bin/bash
+# Attrappe: tut nur so, als waere sie curl, und schreibt mit
+echo "curl $*" >> "${ATTRAPPEN_LOG:-/tmp/attrappen.log}"

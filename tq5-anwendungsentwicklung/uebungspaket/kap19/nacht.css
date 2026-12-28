@@ -1,0 +1,6 @@
+.root {
+    -farbe-aktion: #8AB4E8;
+    -farbe-flaeche: #1B1F24;
+    -farbe-text: #F1EDE4;
+}
+.hauptknopf { -fx-text-fill: #10151A; }

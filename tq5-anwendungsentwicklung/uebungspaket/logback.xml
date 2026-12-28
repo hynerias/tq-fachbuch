@@ -1,0 +1,6 @@
+<configuration>
+  <appender name="AUSGABE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder><pattern>%-5level %logger{0} - %msg%n</pattern></encoder>
+  </appender>
+  <root level="ERROR"><appender-ref ref="AUSGABE"/></root>
+</configuration>

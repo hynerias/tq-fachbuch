@@ -1,0 +1,20 @@
+.root {
+    -fx-font-size: 15px;
+    -farbe-aktion: #11365F;
+    -farbe-flaeche: #FFFDF8;
+    -farbe-text: #1E1E1E;
+    -fx-background-color: -farbe-flaeche;
+}
+.label { -fx-text-fill: -farbe-text; }
+.button {
+    -fx-background-radius: 6;
+    -fx-padding: 10 18 10 18;
+}
+.hauptknopf {
+    -fx-background-color: -farbe-aktion;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.hauptknopf:hover   { -fx-background-color: derive(-farbe-aktion, 20%); }
+.hauptknopf:focused { -fx-border-color: #C55A11; -fx-border-width: 3; -fx-border-radius: 6; }
+.summe { -fx-font-size: 1.6em; -fx-font-weight: bold; }

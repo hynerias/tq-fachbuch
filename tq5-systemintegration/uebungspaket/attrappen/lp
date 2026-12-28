@@ -1,0 +1,6 @@
+#!/bin/bash
+# Attrappe: tut nur so, als waere sie lp, und schreibt mit
+echo "lp $*" >> "${ATTRAPPEN_LOG:-/tmp/attrappen.log}"
+datei="${!#}"
+echo "--- gedruckt: $(wc -l < "$datei") Zeilen ---"
+cat "$datei"

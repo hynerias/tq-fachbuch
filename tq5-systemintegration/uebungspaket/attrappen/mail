@@ -1,0 +1,4 @@
+#!/bin/bash
+# Attrappe: tut nur so, als waere sie mail, und schreibt mit
+echo "mail $*" >> "${ATTRAPPEN_LOG:-/tmp/attrappen.log}"
+cat | sed 's/^/     /' >> "${ATTRAPPEN_LOG:-/tmp/attrappen.log}"

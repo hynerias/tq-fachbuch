@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<GridPane xmlns:fx="http://javafx.com/fxml" fx:controller="BestellungController"
+          hgap="12" vgap="10">
+    <padding><Insets topRightBottomLeft="16"/></padding>
+    <columnConstraints>
+        <ColumnConstraints minWidth="70"/>
+        <ColumnConstraints hgrow="ALWAYS"/>
+    </columnConstraints>
+    <Label text="_Name" mnemonicParsing="true" labelFor="$name"/>
+    <TextField fx:id="name" GridPane.columnIndex="1"/>
+    <Label text="Menge" GridPane.rowIndex="1"/>
+    <Spinner fx:id="menge" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+    <Button text="Bestellung speichern" onAction="#speichern" defaultButton="true"
+            GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+    <Label fx:id="meldung" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+</GridPane>

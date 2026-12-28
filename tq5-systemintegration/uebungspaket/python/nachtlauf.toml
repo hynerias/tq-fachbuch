@@ -1,0 +1,7 @@
+# Konfiguration des Nachtlaufs
+[nachtlauf]
+export = "../daten/fristen.csv"
+sicherung = "/srv/nacht/sicherung"
+drucker = "kurz"
+tage = 14
+platte_warnung = 80

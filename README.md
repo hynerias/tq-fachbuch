@@ -61,6 +61,66 @@ Mit Docker schreiben Sie ein Kennwort in die Datei `db_kennwort.txt` und starten
 
 Die Prüfsumme des Downloads steht in [dieser Datei](tq4-anwendungsentwicklung/TQ4_Uebungspaket.zip.sha256).
 
+## Teilqualifikation 5, Fachrichtung Systemintegration
+
+**[Übungspaket herunterladen (ZIP)](https://github.com/hynerias/tq-fachbuch/raw/main/tq5-systemintegration/TQ5_Uebungspaket.zip)**
+
+| Datei oder Ordner | Inhalt | Kapitel |
+| --- | --- | --- |
+| `alt/` | das alte Nachtskript, absichtlich mit Fehlern | ab 1 |
+| `attrappen/` | falsches `lp`, `mail`, `curl` und `date` zum gefahrlosen Testen | ab 3 |
+| `daten/` | Fristen, Postfach, Zugriffsprotokoll, Inventar | 5 bis 18 |
+| `bash/` | Vorlage für neue Skripte | 8 |
+| `python/` | der neue Nachtlauf mit Tests und Pipeline | 10 bis 29 |
+| `powershell/` | Plattenbericht, Konten anlegen, Attrappe für Active Directory | 12, 13, 24 |
+| `api/`, `sql/` | Mandantenportal zum Üben, Datenbank der Kanzlei | 19, 20 |
+| `kuehlwacht/` | Übungsprojekt Eisdiele Polarstern | 30 |
+| `loesungen/` | Lösungen mit Tests | 17, 24, 30 |
+
+Die Dateien liegen auch [einzeln hier](tq5-systemintegration/uebungspaket).
+
+### Einrichten
+
+Mit Python 3.11 oder neuer, im entpackten Ordner `TQ5_Uebungspaket`:
+
+```bash
+cd python
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+pytest
+```
+
+Alles Weitere steht in der `LIESMICH.txt` im Paket. Die Prüfsumme des Downloads steht in [dieser Datei](tq5-systemintegration/TQ5_Uebungspaket.zip.sha256).
+
+## Teilqualifikation 5, Fachrichtung Anwendungsentwicklung
+
+**[Übungspaket herunterladen (ZIP)](https://github.com/hynerias/tq-fachbuch/raw/main/tq5-anwendungsentwicklung/TQ5_Uebungspaket.zip)**
+
+| Datei oder Ordner | Inhalt |
+| --- | --- |
+| `kap01/` bis `kap32/` | Java-Beispiele, Tests und Stylesheets, nach Kapiteln geordnet |
+| `pom.xml` | Liste der Bibliotheken für alle Kapitel |
+| `logback.xml` | Einstellungen für das Protokoll |
+
+Die Dateien liegen auch [einzeln hier](tq5-anwendungsentwicklung/uebungspaket).
+
+### Starten
+
+Mit JDK 25, im Ordner mit den entpackten Dateien:
+
+```bash
+java kap04/Bonmodell.java
+```
+
+Ab Kapitel 16 brauchen viele Beispiele Bibliotheken. Maven holt sie einmalig in den Ordner `lib`:
+
+```bash
+mvn dependency:copy-dependencies -DoutputDirectory=lib
+```
+
+Alles Weitere steht in der `LIESMICH.txt` im Paket. Die Prüfsumme des Downloads steht in [dieser Datei](tq5-anwendungsentwicklung/TQ5_Uebungspaket.zip.sha256).
+
 ## Bitte beachten
 
 - Alle Personen, Firmen und Vorgänge sind erfunden. Die Telefonnummern beginnen nach der Vorwahl mit 0 und können deshalb niemandem gehören.

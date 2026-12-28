@@ -1,0 +1,51 @@
+Übungspaket zum Fachbuch Fachinformatik, Teilqualifikation 5
+Fachrichtung Systemintegration
+
+alt/                   das alte Nachtskript, absichtlich mit Fehlern (ab Kapitel 1)
+                       aufbauen.sh baut /srv/nacht nach (Kapitel 2)
+                       platzwarner.py ist das Übungsstück zum Refactoring (Kapitel 17)
+attrappen/             falsches lp, mail, curl und date, damit nichts gedruckt
+                       und nichts verschickt wird (Kapitel 3)
+daten/                 Fristen, Postfach, Zugriffsprotokoll, Inventar und neue
+                       Mitarbeitende, alles erfunden (Kapitel 5 bis 18)
+bash/vorlage.sh        Vorlage für neue Skripte (Kapitel 8)
+python/                der neue Nachtlauf mit 57 Tests, Pipeline und
+                       ausliefern.sh (Kapitel 10 bis 29)
+powershell/            Plattenbericht, Konten anlegen, Attrappe für Active
+                       Directory, Tests mit Pester (Kapitel 12, 13 und 24)
+api/                   kleines Mandantenportal zum Üben und der Abruf dazu (Kapitel 19)
+sql/kanzlei.sql        verkleinerte Datenbank der Kanzlei (Kapitel 20)
+kuehlwacht/            Übungsprojekt Eisdiele Polarstern (Kapitel 30)
+loesungen/             Lösungen mit Tests (Kapitel 17, 24 und 30)
+
+Python einrichten (Python 3.11 oder neuer):
+  cd python
+  python3 -m venv .venv
+  source .venv/bin/activate
+  pip install -e ".[dev]"
+  pytest
+
+Für die Kapitel 18 bis 20 zusätzlich:
+  pip install requests PyYAML "psycopg[binary]"
+
+Altes Skript nachbauen, nur in einer Übungsmaschine:
+  sudo alt/aufbauen.sh
+  sudo env PATH="$PWD/attrappen:$PATH" HEUTE=2028-06-12 bash /srv/nacht/nacht.sh
+
+Mandantenportal starten (Kapitel 19):
+  export PORTAL_TOKEN=nur-zum-ueben
+  python3 api/portal.py 8080
+
+Datenbank anlegen (Kapitel 20), mit PostgreSQL:
+  Lesen Sie zuerst sql/kanzlei.sql. Dann als Verwalter:
+  createdb kanzlei
+  psql -d kanzlei -v ON_ERROR_STOP=1 -f sql/kanzlei.sql
+
+PowerShell-Tests (Kapitel 24):
+  Install-Module Pester -Scope CurrentUser
+  Invoke-Pester powershell/Konten.Tests.ps1
+
+Alle Personen, Firmen und Vorgänge sind erfunden. Die Kennwörter im alten
+Skript sind Teil der Übung und gelten nirgends.
+Nutzen Sie die Dateien nur auf Übungssystemen, nie auf einem Server mit
+echten Daten. Lesen Sie jedes Skript, bevor Sie es starten.

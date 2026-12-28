@@ -1,0 +1,23 @@
+Übungspaket zum Fachbuch Fachinformatik, Teilqualifikation 4
+Fachrichtung Systemintegration
+
+kanzlei.sql            Übungsdatenbank der Steuerkanzlei Albers (ab Kapitel 4)
+import/                Altdaten und Skripte für den Import (Kapitel 13 bis 15)
+  clients.csv          Mandanten, Zeichensatz Latin-1, Trennzeichen Semikolon
+  deadlines.csv        Fristen, absichtlich mit Fehlern
+  pruefsummen.txt      SHA-256 der beiden CSV-Dateien
+  01_roh.sql           Rohtabellen anlegen und füllen
+  02_bereinigen.sql    Daten bereinigen und übernehmen
+  import.sh            beide Schritte mit Prüfung und Protokoll
+  pruefen.py           Schreibweisen der Datumsangaben zählen
+  nachtragen.py        eine Frist aus Python eintragen (braucht psycopg)
+sicherung/             Skripte für Sicherung und Rücksicherung (Kapitel 26)
+
+Einspielen unter Debian 13 mit PostgreSQL 17:
+  createdb kanzlei
+  psql -d kanzlei -v ON_ERROR_STOP=1 -f kanzlei.sql
+
+Alle Personen, Firmen und Vorgänge sind erfunden. Die Telefonnummern
+beginnen nach der Vorwahl mit 0 und können deshalb niemandem gehören.
+Nutzen Sie die Dateien nur auf Übungssystemen, nie auf einem Server mit
+echten Daten. Lesen Sie jedes Skript, bevor Sie es starten.

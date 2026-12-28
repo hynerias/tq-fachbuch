@@ -1,0 +1,36 @@
+2029-01-15 02:00:04.118 CET [3102] bericht_dienst@backbuch LOG:  duration: 8421.337 ms  statement: SELECT kunde_id, count(*) FROM bestellung GROUP BY kunde_id
+2029-01-15 05:58:40.002 CET [4100] bestell_dienst@backbuch LOG:  duration: 1240.551 ms  statement: SELECT * FROM kunde WHERE nachname ILIKE '%meier%'
+2029-01-15 06:31:12.204 CET [4180] bestell_dienst@backbuch FATAL:  password authentication failed for user "bestell_dienst"
+2029-01-15 06:31:13.377 CET [4181] bestell_dienst@backbuch FATAL:  password authentication failed for user "bestell_dienst"
+2029-01-15 06:31:15.690 CET [4182] bestell_dienst@backbuch FATAL:  password authentication failed for user "bestell_dienst"
+2029-01-15 07:02:18.450 CET [4210] bestell_dienst@backbuch ERROR:  deadlock detected
+2029-01-15 07:02:18.450 CET [4210] bestell_dienst@backbuch DETAIL:  Process 4210 waits for ShareLock on transaction 9917; blocked by process 4214.
+2029-01-15 07:02:18.450 CET [4210] bestell_dienst@backbuch HINT:  See server log for query details.
+2029-01-15 07:15:09.873 CET [4233] bestell_dienst@backbuch ERROR:  duplicate key value violates unique constraint "kunde_email_key"
+2029-01-15 07:15:09.873 CET [4233] bestell_dienst@backbuch DETAIL:  Key (email)=(***) already exists.
+2029-01-15 07:44:55.019 CET [4240] bestell_dienst@backbuch ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2029-01-15 07:44:55.034 CET [4240] bestell_dienst@backbuch ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2029-01-15 08:00:30.500 CET [4301] bestell_dienst@backbuch LOG:  unexpected EOF on client connection with an open transaction
+2029-01-15 08:01:30.510 CET [4301] bestell_dienst@backbuch LOG:  unexpected EOF on client connection with an open transaction
+2029-01-15 08:02:30.520 CET [4301] bestell_dienst@backbuch LOG:  unexpected EOF on client connection with an open transaction
+2029-01-15 08:03:30.530 CET [4301] bestell_dienst@backbuch LOG:  unexpected EOF on client connection with an open transaction
+2029-01-15 08:04:30.540 CET [4301] bestell_dienst@backbuch LOG:  unexpected EOF on client connection with an open transaction
+2029-01-15 08:05:30.550 CET [4301] bestell_dienst@backbuch LOG:  unexpected EOF on client connection with an open transaction
+2029-01-15 08:12:10.100 CET [4400] bestell_dienst@backbuch FATAL:  sorry, too many clients already
+2029-01-15 08:12:13.101 CET [4401] bestell_dienst@backbuch FATAL:  sorry, too many clients already
+2029-01-15 08:12:16.102 CET [4402] bestell_dienst@backbuch FATAL:  sorry, too many clients already
+2029-01-15 08:12:19.103 CET [4403] bestell_dienst@backbuch FATAL:  sorry, too many clients already
+2029-01-15 08:12:22.104 CET [4404] bestell_dienst@backbuch FATAL:  sorry, too many clients already
+2029-01-15 08:12:25.105 CET [4405] bestell_dienst@backbuch FATAL:  sorry, too many clients already
+2029-01-15 08:12:28.106 CET [4406] bestell_dienst@backbuch FATAL:  sorry, too many clients already
+2029-01-15 08:12:31.107 CET [4407] bestell_dienst@backbuch FATAL:  sorry, too many clients already
+2029-01-15 08:12:34.108 CET [4408] bestell_dienst@backbuch FATAL:  sorry, too many clients already
+2029-01-15 08:12:37.109 CET [4409] bestell_dienst@backbuch FATAL:  sorry, too many clients already
+2029-01-15 08:12:40.110 CET [4410] bestell_dienst@backbuch FATAL:  sorry, too many clients already
+2029-01-15 08:12:43.111 CET [4411] bestell_dienst@backbuch FATAL:  sorry, too many clients already
+2029-01-15 08:12:46.112 CET [4412] bestell_dienst@backbuch FATAL:  sorry, too many clients already
+2029-01-15 08:12:49.113 CET [4413] bestell_dienst@backbuch FATAL:  sorry, too many clients already
+2029-01-15 08:13:40.700 CET [4390] bestell_dienst@backbuch FATAL:  terminating connection due to idle-in-transaction timeout
+2029-01-15 08:41:07.330 CET [4471] bestell_dienst@backbuch FATAL:  terminating connection due to idle-in-transaction timeout
+2029-01-15 09:20:33.008 CET [4510] bestell_dienst@backbuch LOG:  duration: 2310.904 ms  statement: SELECT * FROM kunde WHERE nachname ILIKE '%hansen%'
+2029-01-15 11:47:02.612 CET [4622] bestell_dienst@backbuch ERROR:  column "telefonnr" does not exist at character 8

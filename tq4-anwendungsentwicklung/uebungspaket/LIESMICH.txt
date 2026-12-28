@@ -1,0 +1,37 @@
+Übungspaket zum Fachbuch Fachinformatik, Teilqualifikation 4
+Fachrichtung Anwendungsentwicklung
+
+backbuch.sql           Übungsdatenbank der Bäckerei Hansen (ab Kapitel 3)
+compose.yaml           Entwicklerdatenbank mit Docker Compose (Kapitel 3)
+requirements.txt       Python-Pakete für die Beispiele
+migrationen/           Schemaänderungen für Flyway, Liquibase und migriere.py (Kapitel 8)
+import/                Altdaten als CSV, JSON und XML, absichtlich mit Fehlern (Kapitel 12 bis 17)
+maskieren.sql          Kundendaten in einer Kopie maskieren (Kapitel 13 und 31)
+etl/                   Import der Kundendatei mit Prüfung und Tests (Kapitel 16 und 17)
+funktionen.sql         Funktion, Prozedur und Trigger (Kapitel 23)
+viele_daten.sql        300.000 alte Bestellungen für Messungen (Kapitel 24)
+loeschlauf.sql         Löschlauf mit Protokoll (Kapitel 26)
+orm/                   Tabellen als Klassen für SQLAlchemy (Kapitel 27)
+transaktionen/         Transaktion bei Konflikten wiederholen (Kapitel 28)
+export/                Umsatzdatei mit Kontrollzeile und Prüfsumme (Kapitel 29)
+logs/                  erfundenes Serverprotokoll und Auswertung (Kapitel 30)
+fehler/                maskierte Kopie, Regressionstest, Abnahme (Kapitel 31)
+
+Mit Docker starten:
+  Kennwort in die Datei db_kennwort.txt schreiben, dann
+  docker compose up -d --wait
+
+Oder ohne Docker, mit PostgreSQL 17:
+  createdb backbuch
+  psql -d backbuch -v ON_ERROR_STOP=1 -f backbuch.sql
+
+Die Programme lesen die Verbindung aus der Umgebung, zum Beispiel:
+  export BACKBUCH_DSN="host=127.0.0.1 dbname=backbuch user=nele password=HIER_EINTRAGEN"
+  export BACKBUCH_URL="postgresql://nele:HIER_EINTRAGEN@127.0.0.1/backbuch"   (für orm/)
+
+Der Zielordner für export_umsatz.py muss vorhanden sein.
+
+Alle Personen, Firmen und Vorgänge sind erfunden. Die Telefonnummern
+beginnen nach der Vorwahl mit 0 und können deshalb niemandem gehören.
+Nutzen Sie die Dateien nur auf Übungssystemen, nie auf einem Server mit
+echten Daten. Lesen Sie jedes Skript, bevor Sie es starten.

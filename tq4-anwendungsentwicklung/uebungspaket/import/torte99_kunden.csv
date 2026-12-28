@@ -1,0 +1,14 @@
+cust_no;lname;fname;phone;mail;city;crt_dt
+0017;Meier;Hannelore;04161/055201;h.meier@example.org;Buxtehude;03.11.1999
+0018;Petersen;Jan;04161 055202;JAN.PETERSEN@EXAMPLE.ORG;Buxtehude ;17.05.2004
+0023;Müller;Käthe;04161 055211;;Buxtehude;29.02.2001
+0024;Öztürk;Deniz;(04141) 055212;deniz@example.org;Stade;01.08.2012
+0031;"Café Elbblick; Inh. Lorenz";;04162 055214;cafe@example.org;Jork;15.03.2009
+0040;;Paul;04161 055215;paul@example.org;Buxtehude;10.10.2010
+0041;Quast;Heinz;04162 055213;heinz.quast(at)example.org;Jork;12.12.2015
+0042;O'Neill;Maeve;040 0550216;maeve@example.org;Hamburg;05.06.2018
+0043;Alt;Friedrich;;;Buxtehude;24.12.2019
+0044;Behn;Ole;05852 055090;imkerei.behn@example.org;Bleckede;09.09.2020
+0024;Öztürk;Deniz;04141 055212;deniz@example.org;Stade;01.08.2012
+0045;Tietz;Karla
+ENDE;12

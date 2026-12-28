@@ -1,0 +1,8 @@
+ord_no;cust_no;ord_dt;art;qty;amount
+9001;0017;04.11.27;Brötchen;6;2,52
+9002;0018;06.11.27;Schwarzwälder Kirschtorte;1;38,00
+9003;0024;10.11.27;Käsekuchen;2;53,00
+9004;0031;11.11.27;Hochzeitstorte;7;1.323,00
+9005;0099;12.11.27;Christstollen;1;14,90
+9006;0044;15.11.27;Christstollen;3;44,7
+ENDE;6;1.476,12

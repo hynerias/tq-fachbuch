@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<preisliste stand="2028-11-20" waehrung="EUR">
+  <artikel nr="M-550"><name>Weizenmehl Type 550</name><preis>21.90</preis></artikel>
+  <artikel nr="M-1150"><name>Roggenmehl Type 1150</name><preis>19.40</preis></artikel>
+</preisliste>

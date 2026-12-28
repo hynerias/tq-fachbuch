@@ -1,0 +1,24 @@
+# Lokale Entwicklerdatenbank zum Backbuch. Nur für den eigenen Rechner.
+name: backbuch
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: nele
+      POSTGRES_DB: backbuch
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_kennwort
+      TZ: Europe/Berlin
+    secrets: [db_kennwort]
+    ports: ["127.0.0.1:5432:5432"]
+    volumes:
+      - backbuch_daten:/var/lib/postgresql/data
+      - ./backbuch.sql:/docker-entrypoint-initdb.d/01_backbuch.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U nele -d backbuch"]
+      interval: 5s
+      retries: 10
+volumes:
+  backbuch_daten:
+secrets:
+  db_kennwort:
+    file: ./db_kennwort.txt

@@ -32,6 +32,35 @@ sha256sum TQ4_Uebungspaket.zip                 # Linux
 Get-FileHash TQ4_Uebungspaket.zip              # Windows PowerShell
 ```
 
+## Teilqualifikation 4, Fachrichtung Anwendungsentwicklung
+
+**[Übungspaket herunterladen (ZIP)](https://github.com/hynerias/tq-fachbuch/raw/main/tq4-anwendungsentwicklung/TQ4_Uebungspaket.zip)**
+
+| Datei oder Ordner | Inhalt | Kapitel |
+| --- | --- | --- |
+| `backbuch.sql`, `compose.yaml` | Übungsdatenbank der Bäckerei Hansen, auch mit Docker | ab 3 |
+| `requirements.txt` | Python-Pakete für die Beispiele | ab 3 |
+| `migrationen/` | Schemaänderungen für Flyway, Liquibase und Python | 8 |
+| `import/`, `etl/`, `maskieren.sql` | Altdaten, Import mit Tests, Maskierung | 12 bis 17 |
+| `funktionen.sql`, `viele_daten.sql` | Trigger und Funktionen, Daten für Messungen | 23, 24 |
+| `loeschlauf.sql`, `orm/`, `transaktionen/` | Löschkonzept, SQLAlchemy, Wiederholung bei Konflikten | 26 bis 28 |
+| `export/`, `logs/`, `fehler/` | Umsatzdatei, Protokoll auswerten, Fehler nachstellen | 29 bis 31 |
+
+Die Dateien liegen auch [einzeln hier](tq4-anwendungsentwicklung/uebungspaket).
+
+### Einspielen
+
+Mit PostgreSQL 17:
+
+```bash
+createdb backbuch
+psql -d backbuch -v ON_ERROR_STOP=1 -f backbuch.sql
+```
+
+Mit Docker schreiben Sie ein Kennwort in die Datei `db_kennwort.txt` und starten `docker compose up -d --wait`.
+
+Die Prüfsumme des Downloads steht in [dieser Datei](tq4-anwendungsentwicklung/TQ4_Uebungspaket.zip.sha256).
+
 ## Bitte beachten
 
 - Alle Personen, Firmen und Vorgänge sind erfunden. Die Telefonnummern beginnen nach der Vorwahl mit 0 und können deshalb niemandem gehören.

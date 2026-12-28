@@ -1,0 +1,9 @@
+{
+  "stand": "2028-11-20",
+  "waehrung": "EUR",
+  "artikel": [
+    {"nr": "M-550", "name": "Weizenmehl Type 550", "sack_kg": 25, "preis": "21.90"},
+    {"nr": "M-1150", "name": "Roggenmehl Type 1150", "sack_kg": 25, "preis": "19.40"},
+    {"nr": "M-630", "name": "Dinkelmehl Type 630", "sack_kg": 25}
+  ]
+}

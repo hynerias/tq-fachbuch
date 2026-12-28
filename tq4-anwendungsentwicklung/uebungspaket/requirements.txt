@@ -1,0 +1,7 @@
+# Python-Pakete für die Beispiele im Buch: python3 -m pip install -r requirements.txt
+psycopg[binary,pool]>=3.2
+SQLAlchemy>=2.0
+pytest>=8
+Faker>=30
+defusedxml>=0.7
+jsonschema>=4

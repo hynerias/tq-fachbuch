@@ -1,0 +1,29 @@
+---
+- name: Eigene Paketquelle einrichten und Morgenrunde installieren
+  hosts: web01
+  become: true
+  tasks:
+    - name: Hilfspaket für das Modul deb822_repository
+      ansible.builtin.apt:
+        name: python3-debian
+        update_cache: true
+
+    - name: Schlüssel der Paketquelle ablegen
+      ansible.builtin.get_url:
+        url: http://10.6.0.41/nordkai.gpg
+        dest: /usr/share/keyrings/nordkai.gpg
+        mode: "0644"
+
+    - name: Eigene Paketquelle eintragen
+      ansible.builtin.deb822_repository:
+        name: nordkai
+        uris: http://10.6.0.41
+        suites: stabil
+        components: main
+        architectures: amd64
+        signed_by: /usr/share/keyrings/nordkai.gpg
+
+    - name: Morgenrunde installieren
+      ansible.builtin.apt:
+        name: morgenrunde
+        update_cache: true

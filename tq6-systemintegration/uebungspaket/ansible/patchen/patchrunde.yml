@@ -1,0 +1,49 @@
+---
+# Patchrunde mit Pruefung und Rueckweg, ein Server nach dem anderen
+#   ansible-playbook patchen/patchrunde.yml -e version=1.1.0
+- name: Fahrplanseite aktualisieren
+  hosts: web
+  become: true
+  serial: 1                  # erst web01, dann web02
+  max_fail_percentage: 0     # der erste Fehler haelt alles an
+  vars:
+    version: "1.1.0"
+    paketname: fahrplanseite
+  tasks:
+    - name: Bisherige Pakete feststellen
+      ansible.builtin.package_facts:
+
+    - name: Bisherige Fassung merken
+      ansible.builtin.set_fact:
+        vorher: "{{ (ansible_facts.packages[paketname] | default([{'version': ''}]))[0].version }}"
+
+    - name: Konfiguration sichern
+      community.general.archive:
+        path: /etc/nginx
+        dest: "/var/backups/nginx-{{ now().strftime('%Y%m%d-%H%M%S') }}.tar.gz"
+        mode: "0600"
+      changed_when: false
+
+    - name: Aktualisieren und pruefen
+      block:
+        - name: Paket einspielen
+          ansible.builtin.apt:
+            deb: "/srv/quelle/{{ paketname }}_{{ version }}_all.deb"
+            allow_downgrade: false
+
+        - name: Rauchtest
+          ansible.builtin.include_tasks: rauchtest.yml
+
+      rescue:
+        - name: Zurueck zur vorigen Fassung
+          ansible.builtin.apt:
+            deb: "/srv/quelle/{{ paketname }}_{{ vorher }}_all.deb"
+            allow_downgrade: true
+          when: vorher | length > 0
+
+        - name: Rauchtest nach dem Rueckweg
+          ansible.builtin.include_tasks: rauchtest.yml
+
+        - name: Runde anhalten
+          ansible.builtin.fail:
+            msg: "{{ inventory_hostname }}: {{ version }} durchgefallen, {{ vorher }} laeuft wieder. Runde angehalten."

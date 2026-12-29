@@ -1,0 +1,89 @@
+---
+# Grundhaertung fuer Debian-Server. Jede Aufgabe nennt ihren Grund.
+- name: Server haerten
+  hosts: all
+  become: true
+  handlers:
+    - name: ssh neu laden
+      ansible.builtin.service: {name: ssh, state: reloaded}
+  tasks:
+    - name: Unnoetige Pakete entfernen
+      ansible.builtin.apt:
+        name: [telnet, rsh-client, ftp, nis]
+        state: absent
+        purge: true
+
+    - name: Werkzeuge fuer Firewall und Pruefsummen installieren
+      ansible.builtin.apt:
+        name: [nftables, aide, aide-common]
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+        install_recommends: false
+
+    - name: SSH nur mit Schluessel und nicht als root
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config.d/10-haertung.conf
+        mode: "0600"
+        validate: "/usr/sbin/sshd -t -f %s"
+        content: |
+          PermitRootLogin no
+          PasswordAuthentication no
+          KbdInteractiveAuthentication no
+          MaxAuthTries 3
+          LoginGraceTime 30
+          X11Forwarding no
+          AllowTcpForwarding no
+          AllowAgentForwarding no
+          ClientAliveInterval 300
+          ClientAliveCountMax 2
+          LogLevel VERBOSE
+      notify: ssh neu laden
+
+    - name: Regeln fuer neue Kennwoerter
+      ansible.builtin.lineinfile:
+        path: /etc/login.defs
+        regexp: '^#?\s*{{ item.name }}\s'
+        line: "{{ item.name }} {{ item.wert }}"
+      loop:
+        - {name: UMASK, wert: "027"}
+        - {name: PASS_MIN_LEN, wert: "12"}
+
+    - name: Kernel-Einstellungen ablegen
+      ansible.builtin.copy:
+        dest: /etc/sysctl.d/60-haertung.conf
+        mode: "0644"
+        content: |
+          kernel.dmesg_restrict = 1
+          kernel.kptr_restrict = 2
+          kernel.unprivileged_bpf_disabled = 1
+          net.ipv4.conf.all.accept_redirects = 0
+          net.ipv4.conf.all.send_redirects = 0
+          net.ipv4.conf.all.accept_source_route = 0
+          net.ipv4.conf.all.log_martians = 1
+          net.ipv4.conf.all.rp_filter = 1
+          net.ipv4.tcp_syncookies = 1
+          net.ipv6.conf.all.accept_redirects = 0
+          fs.protected_hardlinks = 1
+          fs.protected_symlinks = 1
+          fs.suid_dumpable = 0
+
+    - name: Dateirechte
+      ansible.builtin.file:
+        path: "{{ item.pfad }}"
+        mode: "{{ item.rechte }}"
+      loop:
+        - {pfad: /etc/crontab, rechte: "0600"}
+        - {pfad: /etc/cron.d, rechte: "0700"}
+        - {pfad: /etc/cron.daily, rechte: "0700"}
+        - {pfad: /etc/ssh/sshd_config, rechte: "0600"}
+      failed_when: false
+
+    - name: Firewall-Regeln ablegen
+      ansible.builtin.copy:
+        src: nftables.conf
+        dest: /etc/nftables.conf
+        mode: "0600"
+
+    - name: Firewall einschalten
+      ansible.builtin.service: {name: nftables, state: started, enabled: true}

@@ -1,0 +1,13 @@
+---
+- name: Dienst laeuft
+  ansible.builtin.command: systemctl is-active nginx
+  changed_when: false
+
+- name: Seite zeigt den Fahrplan
+  ansible.builtin.uri:
+    url: http://localhost:8088/
+    return_content: true
+  register: seite
+  until: seite.status == 200 and 'Langeriff' in seite.content
+  retries: 3
+  delay: 2

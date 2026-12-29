@@ -1,0 +1,9 @@
+# Zielserver: Debian mit systemd und SSH, NUR FUER UEBUNGEN
+# telnet ist absichtlich dabei, Kapitel 23 raeumt es weg
+FROM docker.io/library/debian:trixie
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      systemd systemd-sysv dbus openssh-server sudo python3 python3-apt iproute2 procps curl telnet \
+    && useradd -m -s /bin/bash automatik \
+    && echo 'automatik ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/automatik \
+    && mkdir -p /home/automatik/.ssh && chown automatik: /home/automatik/.ssh && chmod 700 /home/automatik/.ssh
+CMD ["/sbin/init"]

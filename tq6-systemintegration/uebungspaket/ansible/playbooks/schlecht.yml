@@ -1,0 +1,7 @@
+---
+- name: So bitte nicht
+  hosts: linux
+  become: true
+  tasks:
+    - name: Zeitserver eintragen
+      ansible.builtin.shell: echo "server zeit.norderpriel.example iburst" >> /etc/zeit.conf

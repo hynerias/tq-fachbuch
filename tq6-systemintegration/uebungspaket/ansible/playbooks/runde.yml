@@ -1,0 +1,29 @@
+---
+# Gerds Morgenrunde: prueft Platz und Dienste, aendert nichts
+- name: Morgenrunde
+  hosts: linux
+  gather_facts: false
+  vars:
+    runde_grenze: 90
+  tasks:
+    - name: Belegung der Wurzelpartition lesen
+      ansible.builtin.command: df --output=pcent /
+      register: runde_df
+      changed_when: false
+
+    - name: Gescheiterte Dienste zählen # noqa: command-instead-of-module
+      ansible.builtin.command: systemctl list-units --failed --no-legend --plain
+      register: runde_dienste
+      changed_when: false
+
+    - name: Platz bewerten
+      ansible.builtin.assert:
+        that: (runde_df.stdout_lines[-1] | trim | replace('%', '') | int) < runde_grenze
+        success_msg: "Platz in Ordnung: {{ runde_df.stdout_lines[-1] | trim }}"
+        fail_msg: "Platte fast voll: {{ runde_df.stdout_lines[-1] | trim }}"
+
+    - name: Dienste bewerten
+      ansible.builtin.assert:
+        that: runde_dienste.stdout_lines | length == 0
+        success_msg: "Alle Dienste laufen"
+        fail_msg: "Gescheitert: {{ runde_dienste.stdout_lines }}"

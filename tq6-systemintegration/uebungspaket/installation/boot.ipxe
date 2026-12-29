@@ -1,0 +1,16 @@
+#!ipxe
+# Startmenue fuer die Netzinstallation
+set basis http://10.66.0.1
+
+menu Installation Norderpriel
+item --default platte platte   Von der Festplatte starten
+item debian                    Debian 13 neu installieren (LOESCHT DIE PLATTE)
+choose --timeout 15000 ziel && goto ${ziel}
+
+:platte
+exit
+
+:debian
+kernel ${basis}/debian/linux auto=true priority=critical url=${basis}/preseed.cfg hostname=neu domain=norderpriel.example ---
+initrd ${basis}/debian/initrd.gz
+boot

@@ -1,0 +1,58 @@
+Übungspaket zum Fachbuch Fachinformatik, Teilqualifikation 6
+Fachrichtung Systemintegration
+
+inventar/              Gerds Liste, ein Scan und der Abgleich dazu (Kapitel 1)
+wirtschaft/            Tickets, Durchlaufzeiten, Kosten und Nutzen (Kapitel 3 und 4)
+ansible/               das Übungslabor und die Playbooks (ab Kapitel 6)
+                       labor/ baut einen Leitrechner und vier Zielserver
+                       gitops/ Abgleich, Prüfung und Ausrollen (Kapitel 11 und 12)
+                       patchen/ Patchrunde mit Rückweg (Kapitel 22)
+                       haertung/ Prüfliste, Playbook, Firewall, AIDE (Kapitel 23)
+installation/          Antwortdateien für Debian, Red Hat, Windows, Cloud-Init (Kapitel 9)
+pakete/                DEB- und RPM-Paket bauen, signierte Paketquelle (Kapitel 10)
+container/             der Fahrplan als Stapel, Registry, Proxy mit TLS, Pod (Kapitel 13 bis 17)
+monitoring/            Prometheus, Alertmanager, Grafana, Gezeiten (Kapitel 18 und 19)
+logs/                  Loki, Alloy und sieben Tage erfundenes Protokoll (Kapitel 20 und 21)
+schwachstellen/        CVSS rechnen, Funde ordnen, Rechte prüfen (Kapitel 24)
+backup/                restic mit einem Lager, das nichts löscht (Kapitel 25)
+notfall/               Reihenfolge, Runbooks, Protokoll, PITR (Kapitel 26 und 27)
+service/               Vorgänge, Lebensende, Lizenzen (Kapitel 28)
+doku/                  CMDB und daraus erzeugte Webseiten (Kapitel 29)
+uebungsprojekt/        Bäckerei Knust, absichtlich mit Fehlern (Kapitel 30)
+loesungen/             Lösung zum Übungsprojekt (Kapitel 30)
+
+Was Sie brauchen:
+  Linux mit Podman, podman-compose und Python 3.11 oder neuer.
+  Etwa 8 GB Arbeitsspeicher und 10 GB freier Platz für alle Übungen zusammen.
+  Beim ersten Start lädt Podman die Images aus dem Internet.
+  Das Labor aus Kapitel 6 und die Kapitel 9 bis 12, 22 und 23 benutzen Podman
+  direkt. Für die Stapel mit einer compose.yaml geht auch Docker.
+
+Labor starten (Kapitel 6):
+  ansible/labor/start.sh
+  podman exec -it leit bash
+  ansible all -m ping
+
+Fahrplan, Überwachung und Protokolle starten, in dieser Reihenfolge:
+  container/start.sh
+  monitoring/start.sh
+  logs/start.sh
+
+Alles wieder entfernen:
+  ansible/labor/stopp.sh
+  In den Ordnern logs, monitoring und container jeweils: podman-compose down -v
+  Das Zeichen -v löscht auch die Daten der Übung.
+  Einzelne Container aus anderen Kapiteln zeigt podman ps -a, podman rm -f NAME
+  entfernt sie.
+
+Nicht im Labor getestet, nur als Beispiel gedacht:
+  installation/autounattend.xml ist auf korrektes XML geprüft, aber mit keinem
+  Windows installiert worden. Im Buch steht bei jedem solchen Beispiel ein Hinweis.
+
+Das Kennwort in ansible/labor/vault-kennwort ist Teil der Übung und öffentlich.
+Benutzen Sie es nirgends sonst. Alle anderen Schlüssel und Kennwörter erzeugen
+die Startskripte auf Ihrem Rechner.
+
+Alle Personen, Firmen und Vorgänge sind erfunden.
+Nutzen Sie die Dateien nur auf Übungssystemen, nie auf einem Server mit
+echten Daten. Lesen Sie jedes Skript, bevor Sie es starten.

@@ -1,0 +1,24 @@
+name;ip;typ;system;dienst;standort;stand
+web01;10.6.0.11;VM;Debian 12;Buchungsseite;hv01;2028-11
+web02;10.6.0.12;VM;Debian 12;Buchungsseite;hv02;2028-11
+db01;10.6.0.13;VM;Debian 12;PostgreSQL Buchung;hv01;2028-11
+fil01;10.6.0.14;VM;Windows Server 2022;Dateien;hv01;2027-03
+mail01;10.6.0.15;VM;Debian 11;Mail;hv02;2026-08
+dns01;10.6.0.16;VM;Debian 12;DNS;hv01;2028-02
+dns02;10.6.0.17;VM;Debian 12;DNS;hv02;2028-02
+dhcp01;10.6.0.18;VM;Debian 12;DHCP;hv01;2028-02
+dc01;10.6.0.21;VM;Windows Server 2022;Active Directory;hv01;2027-03
+dc02;10.6.0.22;VM;Windows Server 2022;Active Directory;hv02;2027-03
+erp01;10.6.0.23;VM;Windows Server 2019;Warenwirtschaft;hv02;2025-10
+kasse01;10.6.0.31;Blech;Debian 11;Kasse Anleger Nord;Terminal Nord;2026-04
+kasse02;10.6.0.32;Blech;Debian 11;Kasse Anleger Sued;Terminal Sued;2026-04
+tick01;10.6.0.33;VM;Debian 12;Fahrkartenautomaten;hv01;2028-06
+tafel01;10.6.0.34;Blech;Debian 12;Anzeigetafel;Terminal Nord;2027-05
+wetter01;10.6.0.35;VM;Debian 12;Pegel und Wetter;hv02;2028-06
+funk01;10.6.0.36;Blech;Debian 11;Schiffspositionen;Leitstand;2025-09
+cam01;10.6.0.37;Blech;Debian 12;Kameras;Terminal Nord;2027-05
+bak01;10.6.0.41;Blech;Debian 12;Sicherung;Serverraum;2027-11
+hv01;10.6.0.51;Blech;Proxmox VE 8;Virtualisierung;Serverraum;2027-11
+hv02;10.6.0.52;Blech;Proxmox VE 8;Virtualisierung;Serverraum;2027-11
+test01;10.6.0.61;VM;Debian 12;Tests;hv02;2026-02
+druck01;10.6.0.62;VM;Debian 12;Drucken;hv01;2028-02

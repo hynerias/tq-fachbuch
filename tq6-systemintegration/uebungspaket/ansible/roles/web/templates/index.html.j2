@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><title>{{ web_titel }}</title>
+<h1>{{ web_titel }}</h1>
+<ul>
+{% for l in web_linien | sort(attribute='ziel') %}
+  <li>{{ l.schiff }} nach {{ l.ziel }}, alle {{ l.takt }} Minuten</li>
+{% else %}
+  <li>Heute kein Fährverkehr</li>
+{% endfor %}
+</ul>
+{% if web_hinweis %}
+<p>{{ web_hinweis }}</p>
+{% endif %}
+</html>

@@ -1,0 +1,14 @@
+# CMDB der Reederei: Bausteine (CI) und ihre Beziehungen. Quelle fuer die Seiten in docs/systeme/
+netz:        {nr: 1,  art: Netz,     name: Kernnetz,             verantwortlich: Lasse,  automatisierung: ja}
+switch-hafen: {nr: 25, art: Switch,  name: Switch am Hafenbecken, verantwortlich: Lasse, automatisierung: nein, braucht: [netz]}
+hv01:        {nr: 2,  art: Hypervisor, name: Proxmox-Knoten 1,   verantwortlich: Jonas,  automatisierung: ja, braucht: [netz]}
+hv02:        {nr: 3,  art: Hypervisor, name: Proxmox-Knoten 2,   verantwortlich: Jonas,  automatisierung: ja, braucht: [netz]}
+dns01:       {nr: 4,  art: Server,   name: Namensdienst,         verantwortlich: Lasse,  automatisierung: ja, braucht: [hv01]}
+db01:        {nr: 5,  art: Server,   name: Datenbank Buchung,    verantwortlich: Samira, automatisierung: ja, braucht: [hv01, dns01], ram_mb: 8192, kerne: 4}
+web01:       {nr: 6,  art: Server,   name: Buchungsseite 1,      verantwortlich: Jonas,  automatisierung: ja, braucht: [hv01, db01], ram_mb: 4096, kerne: 2}
+web02:       {nr: 7,  art: Server,   name: Buchungsseite 2,      verantwortlich: Jonas,  automatisierung: ja, braucht: [hv02, db01], ram_mb: 4096, kerne: 2}
+kasse01:     {nr: 8,  art: Kasse,    name: Kasse Terminal Nord,  verantwortlich: Finn,   automatisierung: ja, braucht: [netz, db01]}
+buchung:     {nr: 20, art: Dienst,   name: Fahrkarten im Internet, verantwortlich: Samira, automatisierung: ja, braucht_eins_von: [web01, web02]}
+verkauf:     {nr: 21, art: Dienst,   name: Fahrkarten am Terminal, verantwortlich: Samira, automatisierung: ja, braucht: [kasse01]}
+funk:        {nr: 23, art: Netz,     name: Funkbruecke zur Gerda, verantwortlich: Lasse, automatisierung: nein, braucht: [switch-hafen]}
+gerda:       {nr: 24, art: Rechner,  name: Bruecke der Faehre Gerda, verantwortlich: Onno Harms, automatisierung: "nein, bewusst", braucht: [funk], hinweis: "Morgens OK, von Hand. Bleibt das OK bis 7:00 Uhr aus: anrufen, dann hingehen."}

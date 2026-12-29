@@ -1,0 +1,35 @@
+---
+- name: Bestellserver der Baeckerei einrichten
+  hosts: "{{ ziel | default('test') }}"
+  become: true
+  vars:
+    backzeit: 3
+  tasks:
+    - name: Webserver installieren
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Konfiguration schreiben
+      ansible.builtin.template:
+        src: brotzeit.conf.j2
+        dest: /etc/brotzeit.conf
+        owner: root
+        group: www-data
+        mode: "0640"
+      notify: Webserver neu laden
+      no_log: true            # enthaelt das Kennwort aus dem Vault
+
+    - name: Webserver starten und beim Booten starten
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+  handlers:
+    - name: Webserver neu laden
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded

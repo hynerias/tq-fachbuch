@@ -1,0 +1,4 @@
+---
+basis_pakete: [curl, less, tmux, chrony]
+basis_zeitzone: UTC
+basis_kontakt: "unbekannt"

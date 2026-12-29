@@ -1,0 +1,75 @@
+// Weg 1: Server schicken ihre Meldungen nach RFC 5424 an Port 5514
+loki.source.syslog "netz" {
+  listener {
+    address  = "0.0.0.0:5514"
+    protocol = "tcp"
+    labels   = {quelle = "syslog"}
+  }
+  relabel_rules = loki.relabel.felder.rules
+  forward_to    = [loki.process.saeubern.receiver]
+}
+
+loki.relabel "felder" {
+  forward_to = []
+  rule {
+    source_labels = ["__syslog_message_hostname"]
+    target_label  = "rechner"
+  }
+  rule {
+    source_labels = ["__syslog_message_app_name"]
+    target_label  = "dienst"
+  }
+  rule {
+    source_labels = ["__syslog_message_severity"]
+    target_label  = "stufe"
+  }
+}
+
+// Weg 2: die Uebungsdatei mit sieben Tagen Protokoll
+loki.source.file "uebung" {
+  targets    = [{__path__ = "/beispiele/reederei.log", quelle = "uebung"}]
+  forward_to = [loki.process.zerlegen.receiver]
+}
+
+loki.process "zerlegen" {
+  stage.regex {
+    expression = "^<(?P<pri>\\d+)>1 (?P<zeit>\\S+) (?P<rechner>\\S+) (?P<dienst>\\S+) \\S+ \\S+ - (?P<text>.*)$"
+  }
+  stage.timestamp {
+    source = "zeit"
+    format = "RFC3339"
+  }
+  stage.template {
+    source   = "stufe"
+    template = "{{ mod .pri 8 }}"
+  }
+  stage.labels {
+    values = {rechner = "", dienst = "", stufe = ""}
+  }
+  stage.output {
+    source = "text"
+  }
+  forward_to = [loki.process.saeubern.receiver]
+}
+
+// Fahrgaeste bleiben anonym: Beim Webserver faellt die letzte Zahl der Adresse weg
+loki.process "saeubern" {
+  stage.match {
+    selector = "{dienst=\"nginx\"}"
+    stage.replace {
+      expression = "\\d+\\.\\d+\\.\\d+(\\.\\d+)"
+      replace    = ".0"
+    }
+    stage.replace {
+      expression = "([\\w.+-]+@[\\w-]+\\.[\\w.]+)"
+      replace    = "<mail>"
+    }
+  }
+  forward_to = [loki.write.lager.receiver]
+}
+
+loki.write "lager" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

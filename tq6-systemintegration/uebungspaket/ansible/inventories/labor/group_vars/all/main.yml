@@ -1,0 +1,5 @@
+---
+ansible_user: automatik
+basis_zeitzone: Europe/Berlin
+basis_kontakt: "Nordkai IT, Bereitschaft 0471 0000001"
+db_kennwort: "{{ vault_db_kennwort }}"

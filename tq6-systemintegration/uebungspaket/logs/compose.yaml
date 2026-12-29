@@ -1,0 +1,25 @@
+# Protokoll-Labor. Grafana kommt aus ../monitoring und findet Loki im Netz norderpriel_logs
+services:
+  loki:
+    image: docker.io/grafana/loki:3.7.11
+    command: ["-config.file=/etc/loki/loki.yml"]
+    volumes: ["./loki:/etc/loki:ro,z", "logdaten:/loki"]
+    ports: ["127.0.0.1:3100:3100"]
+    networks: [logs]
+    mem_limit: 512m
+
+  alloy:
+    image: docker.io/grafana/alloy:v1.23.0
+    command: ["run", "--storage.path=/var/lib/alloy/data", "--disable-reporting", "/etc/alloy/config.alloy"]
+    volumes: ["./alloy:/etc/alloy:ro,z", "./beispiele:/beispiele:ro,z"]
+    ports: ["127.0.0.1:5514:5514"]
+    networks: [logs]
+    mem_limit: 512m
+
+networks:
+  logs:
+    external: true
+    name: norderpriel_logs
+
+volumes:
+  logdaten:

@@ -1,0 +1,11 @@
+services:
+  web:
+    image: nginx:latest
+    privileged: true
+    ports: ["80:80"]
+    volumes: ["./html:/usr/share/nginx/html"]
+  db:
+    image: postgres:latest
+    ports: ["5432:5432"]
+    environment:
+      POSTGRES_PASSWORD: semmel2019

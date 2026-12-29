@@ -1,0 +1,18 @@
+# Quadlet: gehoert nach ~/.config/containers/systemd/fahrplan.container
+[Unit]
+Description=Fahrplandienst der Reederei
+
+[Container]
+Image=localhost/fahrplan:1.0.0
+PublishPort=127.0.0.1:8090:8080
+Environment=DB_HOST=db01.norderpriel.example
+ReadOnly=true
+DropCapability=ALL
+NoNewPrivileges=true
+Memory=128m
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

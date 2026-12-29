@@ -1,0 +1,16 @@
+site_name: Betriebshandbuch Reederei Norderpriel
+site_description: Uebungsbeispiel, alle Angaben erfunden
+theme:
+  name: mkdocs
+  locale: de
+strict: true
+nav:
+  - Start: index.md
+  - Anleitungen:
+      - Kasse neu starten: sop/kasse-neustart.md
+      - Neues Konto anlegen: sop/konto-anlegen.md
+  - Systeme:
+      - Datenbank Buchung: systeme/db01.md
+      - Buchungsseite: systeme/buchung.md
+      - Gerda: systeme/gerda.md
+use_directory_urls: false

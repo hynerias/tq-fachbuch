@@ -1,0 +1,6 @@
+---
+web_titel: "Fähren ab Norderpriel"
+web_linien:
+  - {schiff: Hanne, ziel: Langeriff, takt: 60}
+  - {schiff: Frieda, ziel: Osterhörn, takt: 90}
+  - {schiff: Marlies, ziel: Süderplate, takt: 120}

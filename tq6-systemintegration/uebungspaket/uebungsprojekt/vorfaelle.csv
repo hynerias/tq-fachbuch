@@ -1,0 +1,6 @@
+nummer;beginn;ende;dienst;kategorie;prioritaet
+1;2030-03-02 02:10;2030-03-02 04:40;ofen01;platte voll;1
+2;2030-03-04 09:00;2030-03-04 09:10;kasse;kennwort;4
+3;2030-03-09 02:20;2030-03-09 03:50;ofen01;platte voll;1
+4;2030-03-13 14:00;2030-03-13 14:30;kasse;drucker;3
+5;2030-03-16 01:55;2030-03-16 05:05;ofen01;platte voll;1

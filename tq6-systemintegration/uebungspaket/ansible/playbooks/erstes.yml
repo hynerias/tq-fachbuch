@@ -1,0 +1,23 @@
+---
+- name: Erstes Playbook, Zeitserver auf allen Linux-Servern
+  hosts: linux
+  become: true
+  tasks:
+    - name: Chrony installieren
+      ansible.builtin.apt:
+        name: chrony
+        state: present
+        update_cache: true
+
+    - name: Zeitserver der Reederei eintragen
+      ansible.builtin.copy:
+        dest: /etc/chrony/sources.d/reederei.sources
+        content: "server zeit.norderpriel.example iburst\n"
+        mode: "0644"
+      notify: Chrony neu starten
+
+  handlers:
+    - name: Chrony neu starten
+      ansible.builtin.service:
+        name: chrony
+        state: restarted

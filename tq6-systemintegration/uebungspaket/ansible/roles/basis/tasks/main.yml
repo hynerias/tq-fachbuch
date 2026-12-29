@@ -1,0 +1,21 @@
+---
+- name: Grundpakete installieren
+  ansible.builtin.apt:
+    name: "{{ basis_pakete }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Zeitzone setzen
+  ansible.builtin.file:
+    src: "/usr/share/zoneinfo/{{ basis_zeitzone }}"
+    dest: /etc/localtime
+    state: link
+
+- name: Begrüßung mit Ansprechpartner ablegen
+  ansible.builtin.template:
+    src: motd.j2
+    dest: /etc/motd
+    owner: root
+    group: root
+    mode: "0644"

@@ -1,0 +1,10 @@
+Package: morgenrunde
+Version: 1.0.0-1
+Section: admin
+Priority: optional
+Architecture: all
+Depends: bash, coreutils
+Maintainer: Nordkai IT <paket@nordkai.example>
+Description: Kleine Morgenpruefung fuer Server
+ Prueft Plattenplatz und gescheiterte Dienste.
+ Ersetzt die Runde von Hand.

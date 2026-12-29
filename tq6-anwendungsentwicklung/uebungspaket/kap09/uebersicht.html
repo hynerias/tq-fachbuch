@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kapitel 9: Tortenübersicht</title>
+  <style>
+    body { font: 1.125rem/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 60rem; padding: 0 1rem; color: #2b1a0d; }
+    :focus-visible { outline: 3px solid #1a5fb4; outline-offset: 2px; }
+    .kaufzeile {
+      display: flex;
+      flex-wrap: wrap;                 /* darf umbrechen */
+      justify-content: space-between;  /* freier Platz in die Mitte */
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .torten {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+      gap: 1rem;
+    }
+
+    .karte-platz { container-type: inline-size; }
+
+    .karte { display: grid; gap: 0.5rem; }        /* schmal: Bild über Text */
+
+    @container (width >= 28rem) {
+      .karte { grid-template-columns: 10rem 1fr; } /* breit: Bild neben Text */
+    }
+
+    .karte { background: #fff8ee; padding: 1rem; border-radius: 0.5rem; }
+    .karte h2 { margin: 0; font-size: 1.25rem; }
+    .bild { background: #c9a27e; aspect-ratio: 4 / 3; border-radius: 0.25rem; }
+    button { background: #7a3e12; color: #fff; border: 0; padding: 0.6rem 1rem; font: inherit; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Torten</h1>
+    <p><filial-status filiale="Stade" bis="18:00">Heute bis 18:00 Uhr geöffnet</filial-status></p>
+    <div class="torten">
+    <div class="karte-platz"><article class="karte">
+      <div class="bild" aria-hidden="true"></div>
+      <div><h2>Schwarzwälder Kirschtorte</h2><div class="kaufzeile"><span>34,90 €</span><button type="button">Vorbestellen</button></div></div>
+    </article></div>
+    <div class="karte-platz"><article class="karte">
+      <div class="bild" aria-hidden="true"></div>
+      <div><h2>Käsesahne</h2><div class="kaufzeile"><span>29,90 €</span><button type="button">Vorbestellen</button></div></div>
+    </article></div>
+    <div class="karte-platz"><article class="karte">
+      <div class="bild" aria-hidden="true"></div>
+      <div><h2>Friesentorte</h2><div class="kaufzeile"><span>32,50 €</span><button type="button">Vorbestellen</button></div></div>
+    </article></div>
+    <div class="karte-platz"><article class="karte">
+      <div class="bild" aria-hidden="true"></div>
+      <div><h2>Butterkuchen</h2><div class="kaufzeile"><span>21,00 €</span><button type="button">Vorbestellen</button></div></div>
+    </article></div>
+    </div>
+    <h2>Dieselbe Karte mit viel Platz</h2>
+    <div class="karte-platz"><article class="karte">
+      <div class="bild" aria-hidden="true"></div>
+      <div><h2>Schwarzwälder Kirschtorte</h2><div class="kaufzeile"><span>34,90 €</span><button type="button">Vorbestellen</button></div></div>
+    </article></div>
+  </main>
+  <script type="module" src="filial-status.js"></script>
+</body>
+</html>

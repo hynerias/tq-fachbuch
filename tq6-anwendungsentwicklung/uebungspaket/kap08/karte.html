@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kapitel 8: Karte und Dialog</title>
+  <style>
+    body { font: 1.125rem/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 60rem; padding: 0 1rem; color: #2b1a0d; }
+    :focus-visible { outline: 3px solid #1a5fb4; outline-offset: 2px; }
+    .karte { border: 1px solid #c9a27e; border-radius: 0.5rem; padding: 1rem; margin-block: 1rem; }
+    .ueberschrift, .karte h2 { font-size: 1.5rem; font-weight: 700; margin: 0; }
+    .preis { margin: 0.5rem 0; }
+    .knopf { display: inline-block; background: #7a3e12; color: #fff; padding: 0.5rem 1rem; text-decoration: none; }
+    figure { margin: 1rem 0; }
+    figure img { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Bedeutung statt Aussehen</h1>
+    <!-- sieht richtig aus und bedeutet nichts -->
+    <div class="karte">
+      <div class="ueberschrift">Schwarzwälder Kirschtorte</div>
+      <div class="preis">34,90 €</div>
+      <div class="knopf">Vorbestellen</div>
+    </div>
+
+    <!-- bedeutet etwas und sieht nach dem CSS genauso aus -->
+    <article class="karte">
+      <h2>Schwarzwälder Kirschtorte</h2>
+      <p class="preis">34,90 €</p>
+      <a class="knopf" href="/torten/schwarzwaelder-kirsch">Ansehen und vorbestellen</a>
+    </article>
+
+    <figure>
+      <img src="kirsch-800.svg" width="800" height="600" loading="lazy"
+           alt="Schwarzwälder Kirschtorte mit Sahnerosetten, angeschnitten">
+      <figcaption>26 Zentimeter, zwölf Stücke</figcaption>
+    </figure>
+    <p>Abholbereit ab
+      <time datetime="2030-06-08T08:00+02:00">Samstag, 8. Juni, 8 Uhr</time></p>
+
+    <button type="button" command="show-modal" commandfor="hinweis">
+      Allergene ansehen
+    </button>
+
+    <dialog id="hinweis" aria-labelledby="hinweis-titel">
+      <h2 id="hinweis-titel">Schwarzwälder Kirschtorte</h2>
+      <p>Enthält Milch, Ei und Weizen. In der Backstube wird mit Nüssen gearbeitet.</p>
+      <form method="dialog">
+        <button>Schließen</button>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Kapitel 34: NGINX als Tafel vor einem langsamen Dienst
+name: tq6-cache
+services:
+  web:
+    image: docker.io/library/nginx:1.30-alpine
+    ports: ["127.0.0.1:8090:8080"]
+    volumes: ["./nginx.conf:/etc/nginx/conf.d/default.conf:ro,Z"]
+    depends_on: [angebot]
+  angebot:
+    build: .

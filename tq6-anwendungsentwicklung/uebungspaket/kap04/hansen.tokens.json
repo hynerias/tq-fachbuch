@@ -1,0 +1,11 @@
+{
+  "grund": {
+    "kruste": { "$type": "color", "$value": {
+      "colorSpace": "srgb", "components": [0.478, 0.243, 0.071], "hex": "#7A3E12" } },
+    "raster": { "$type": "dimension", "$value": { "value": 8, "unit": "px" } }
+  },
+  "farbe": {
+    "aktion": { "$type": "color", "$value": "{grund.kruste}",
+      "$description": "Knöpfe und Links. Nie für reinen Schmuck." }
+  }
+}

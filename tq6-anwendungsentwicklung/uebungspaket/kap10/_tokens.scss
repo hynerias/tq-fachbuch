@@ -1,0 +1,2 @@
+$abstaende: ("s": 0.5rem, "m": 1rem, "l": 2rem);
+@mixin ab($breite) { @media (width >= $breite) { @content; } }

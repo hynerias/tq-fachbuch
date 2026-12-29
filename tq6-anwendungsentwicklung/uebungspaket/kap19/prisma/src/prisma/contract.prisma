@@ -1,0 +1,45 @@
+// use prisma-8
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+model Torte {
+  id         String     @id
+  name       String
+  cent       Int
+  bestand    Bestand[]
+  positionen Position[]
+}
+
+model Bestand {
+  torteId String
+  tag     Date
+  frei    Int
+  torte   Torte  @relation(fields: [torteId], references: [id])
+
+  @@id([torteId, tag])
+}
+
+model Bestellung {
+  id         Int        @id @default(autoincrement())
+  name       String
+  abholtag   Date
+  positionen Position[]
+
+  @@index([abholtag])
+}
+
+model Position {
+  bestellungId Int
+  torteId      String
+  stueck       Int
+  cent         Int
+  torte        Torte  @relation(fields: [torteId], references: [id])
+  bestellung   Bestellung
+    @relation(fields: [bestellungId], references: [id], onDelete: Cascade)
+
+  @@id([bestellungId, torteId])
+  @@index([torteId])
+}

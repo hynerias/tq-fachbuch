@@ -1,0 +1,22 @@
+# Kapitel 27 und 30: ein Webserver, zweimal derselbe Shop
+name: tq6-webserver
+x-shop: &shop
+  build: ../kap28/shop
+  healthcheck:
+    test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/gesund"]
+    interval: 3s
+    retries: 10
+services:
+  web:
+    image: docker.io/library/nginx:1.30-alpine
+    ports: ["127.0.0.1:8080:80", "127.0.0.1:8443:443"]
+    volumes: ["./nginx:/etc/nginx/conf.d:ro,Z", "./web:/srv/web:ro,Z"]
+    depends_on:
+      shop-blau: { condition: service_healthy }
+      shop-gruen: { condition: service_healthy }
+  shop-blau:
+    <<: *shop
+    environment: { VERSION: blau }
+  shop-gruen:
+    <<: *shop
+    environment: { VERSION: gruen }

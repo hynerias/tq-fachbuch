@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kapitel 11: Backreihenfolge</title>
+  <style>
+    body { font: 1.125rem/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 60rem; padding: 0 1rem; color: #2b1a0d; }
+    :focus-visible { outline: 3px solid #1a5fb4; outline-offset: 2px; }
+    #backtag { padding: 0; }
+    #backtag li { list-style: none; display: flex; justify-content: space-between; padding: 0.75rem; margin-block: 0.5rem; background: #fff8ee; border: 1px solid #c9a27e; cursor: grab; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Backreihenfolge</h1>
+    <ul id="backtag">
+      <li draggable="true" data-id="1">Butterkuchen <button type="button" data-richtung="hoch" aria-label="Butterkuchen nach oben">nach oben</button></li>
+      <li draggable="true" data-id="2">Franzbrötchen <button type="button" data-richtung="hoch" aria-label="Franzbrötchen nach oben">nach oben</button></li>
+      <li draggable="true" data-id="3">Schwarzwälder Kirsch <button type="button" data-richtung="hoch" aria-label="Schwarzwälder Kirsch nach oben">nach oben</button></li>
+      <li draggable="true" data-id="4">Mehrkornbrot <button type="button" data-richtung="hoch" aria-label="Mehrkornbrot nach oben">nach oben</button></li>
+    </ul>
+    <p id="meldung" role="status"></p>
+  </main>
+  <script type="module" src="backtag.js"></script>
+</body>
+</html>

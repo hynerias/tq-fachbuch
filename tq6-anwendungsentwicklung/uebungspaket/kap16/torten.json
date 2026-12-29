@@ -1,0 +1,5 @@
+[
+  { "slug": "schwarzwaelder-kirsch", "name": "Schwarzwälder Kirschtorte", "cent": 3490, "zutaten": ["Milch", "Ei", "Weizen"] },
+  { "slug": "kaesesahne", "name": "Käsesahne", "cent": 2990, "zutaten": ["Milch", "Ei", "Weizen"] },
+  { "slug": "boese", "name": "Test </script><script>alert(1)</script>", "cent": 100, "zutaten": [] }
+]

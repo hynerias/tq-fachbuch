@@ -1,0 +1,4 @@
+type Torte      { id: ID!  name: String!  cent: Int! }
+type Position   { stueck: Int!  torte: Torte! }
+type Bestellung { nr: Int!  abholtag: String!  positionen: [Position!]! }
+type Query      { bestellungen(filiale: String!, erste: Int = 20): [Bestellung!]! }

@@ -1,0 +1,155 @@
+Übungspaket zum Fachbuch Fachinformatik, Teilqualifikation 6
+Fachrichtung Anwendungsentwicklung: Webanwendungen entwickeln
+
+kap01 bis kap38        Beispiele aus dem Buch, nach Kapiteln geordnet
+                       Kapitel 3 enthält keinen Code und hat deshalb keinen Ordner.
+package.json           Liste der Bibliotheken für alle Kapitel
+compose.yaml           Datenbanken zum Üben (Kapitel 19, 20 und 34)
+requirements.txt       Bibliotheken für die Python-Beispiele (Kapitel 17 und 18)
+index.html             Übersicht der Seiten zum Ansehen im Browser
+
+
+VORAUSSETZUNGEN
+  Node.js ab Fassung 22.18, besser die aktuelle LTS-Fassung
+  Für einzelne Kapitel zusätzlich:
+    JDK 25                       Kapitel 2
+    Python ab 3.12               Kapitel 17 und 18
+    Docker mit Compose           Kapitel 19, 20, 27, 28, 30, 32 und 34
+    OpenSSL                      Kapitel 27 und 30
+  Unter Windows laufen die Skripte mit der Endung .sh in Git Bash oder WSL.
+
+
+EINRICHTEN
+  Im Hauptordner des Pakets, einmalig:
+    npm ci
+  Danach prüfen, ob alles läuft:
+    npm test
+
+
+SEITEN IM BROWSER (Kapitel 6, 8, 9, 10, 11, 14 und 33)
+    npm run seiten
+  Dann http://localhost:5173 öffnen. Mit Strg + C beenden.
+  Für die Tailwind-Seite aus Kapitel 10 vorher einmal:  npm run kap10
+  In Kapitel 14 antwortet die Filiale Buxtehude absichtlich mit einem Fehler.
+
+
+PROGRAMME FÜR DIE KOMMANDOZEILE
+    sh kap01/zaehlen.sh             Seitenaufrufe der alten Website zählen
+    java kap02/Uebersetzer.java     Lieferschein übersetzen
+    node kap11/korb.js              Warenkorb rechnen
+    node kap11/reihenfolge.js       erst raten, dann starten
+    node kap17/blockiert.js         hundert warten, einer rechnet
+    node kap22/lader.ts             N+1 mit und ohne DataLoader
+    node kap24/pkce.ts              Verifier und Challenge
+    node kap35/probe.js             Protokoll mit Spur
+    node kap36/vergleich.js         alte und neue Preisregel vergleichen
+
+
+KLEINE SERVER (jeweils mit Strg + C beenden)
+    node kap17/server.ts            Bestellungen, http://localhost:53000/bestellungen/1
+    node kap21/server.ts            Schnittstelle, http://localhost:53006/v1/torten?limit=3
+    node kap22/klingel.ts           Pling, http://localhost:53007/pling.html
+    npm run kap15                   Warenkorb und Routing, die Adresse steht im Fenster
+    npm run kap16                   Seiten auf Vorrat bauen, danach
+    npm run kap16:zeigen            zum Beispiel /torten/kaesesahne/ öffnen
+
+
+PYTHON (Kapitel 17 und 18)
+    python -m venv .venv
+    . .venv/bin/activate            unter Windows:  .venv\Scripts\activate
+    pip install -r requirements.txt
+    python -m pytest
+    uvicorn kap17.planung:app --reload
+  Dann http://localhost:8000/docs öffnen.
+
+
+DATENBANKEN (Kapitel 19, 20 und 34)
+    docker compose up -d
+  Einen Augenblick warten, dann:
+    node kap19/letzte-torte.js      eine Torte, zehn Käufer
+    node kap19/viele-wege.js        N+1 und Index
+    node kap20/rezepte.js           Karteikasten in MongoDB
+    node kap34/mit-cache.js         Redis, einfach und gebündelt
+  Prisma ist ein eigenes kleines Projekt:
+    cd kap19/prisma
+    npm ci
+    cp beispiel.env .env
+    npm run einrichten
+    npm run probe
+  Für das neue Feld aus dem Buch in src/prisma/contract.prisma bei Bestellung
+  die Zeile "wunschtext String?" ergänzen und die vier Befehle ausführen.
+  Aufräumen im Hauptordner:
+    docker compose down
+  Das Kennwort "nur-zum-ueben" gilt nur für diese Übungsdatenbank. Sie ist nur
+  von Ihrem eigenen Rechner aus erreichbar.
+
+
+WEBSERVER, CONTAINER, UMSCHALTEN (Kapitel 27, 28 und 30)
+  Kapitel 27, ein Webserver vor zwei Fassungen des Shops:
+    sh kap27/zertifikat.sh
+    cd kap27
+    docker compose up -d --build
+    curl -k --resolve shop.test:8443:127.0.0.1 https://shop.test:8443/api/ip
+  Kapitel 30, umschalten unter Last. Kapitel 27 muss laufen. Im Hauptordner:
+    node kap30/last.js              und in einem zweiten Fenster
+    sh kap30/umschalten.sh gruen
+  Kapitel 28, der ganze Stapel. Vorher ein Kennwort ausdenken und in die Datei
+  kap28/geheim/db_passwort schreiben:
+    cd kap28
+    docker compose up -d --build
+    curl http://localhost:8088/gesund
+    docker compose down             mit -v ist auch die Datenbank weg
+  Zum Vergleich der Größen:
+    docker build -t shop kap28/shop
+    docker build -t shop-jonas -f kap28/shop/Dockerfile.jonas kap28/shop
+  Kapitel 34, der Zwischenspeicher im Webserver:
+    cd kap34
+    docker compose up -d --build
+    curl -i http://localhost:8090/angebot
+
+  Mit Podman: statt "docker compose" heißt es "podman compose". Für umschalten.sh:
+    COMPOSE="podman compose" sh kap30/umschalten.sh gruen
+  Unter Fedora oder RHEL darf der Container die Kennwortdatei erst lesen nach:
+    chcon -t container_file_t kap28/geheim/db_passwort
+
+
+TESTS
+    npm test                        Einzelteile, Kapitel 12 bis 37
+    npm test -- --coverage          mit Abdeckung (Kapitel 31)
+    npm run typen                   Typprüfung
+    npx playwright install chromium einmalig für die nächste Zeile
+    npm run test:browser            Bestellen im Browser und Barrieren (Kapitel 32)
+    npm run test:datenbank          mit echter Datenbank im Container (Kapitel 32)
+
+
+GESCHWINDIGKEIT (Kapitel 33)
+    npm run kap33:bilder            malt ein großes Testbild und verkleinert es
+    npm run shop                    und in einem zweiten Fenster
+    node kap33/messen.js            braucht den Browser von Playwright
+
+
+ZUM LESEN UND ÜBERNEHMEN
+    kap04/hansen.tokens.json        Gestaltungswerte als Datei
+    kap05                           Architekturentscheidung und Vorlage
+    kap07/loeschlauf.sql            nächtlicher Löschlauf
+    kap13/torte.ts                  Typen, die mitdenken
+    kap23, kap24, kap25, kap26      Bausteine zur Sicherheit mit Tests
+    kap29/pruefen.yml               Pipeline, gehört nach .github/workflows
+    kap32/bestellung.ts             kleinste Schnittstelle zum Testen
+    kap36/dependabot.yml            gehört nach .github
+    kap37                           Diagramm, Runbook und Änderungsliste
+
+
+ABSICHTLICHE FEHLER
+  kap38/fehlerhaft enthält den Entwurf des Neffen. Lesen Sie ihn, starten Sie
+  ihn nicht.
+  kap36/alte-pakete verlangt veraltete Bibliotheken mit bekannten Lücken. Dort
+  nur prüfen, nicht benutzen:
+    cd kap36/alte-pakete
+    npm audit
+  kap28/shop/Dockerfile.jonas ist der erste Versuch von Jonas.
+  Die erste Fassung in kap19/letzte-torte.js verkauft eine Torte mehrfach.
+
+Alle Personen, Firmen, Adressen und Zahlen in den Testdaten sind erfunden.
+Nutzen Sie die Dateien nur auf Übungssystemen. Lesen Sie jedes Programm, bevor
+Sie es starten.

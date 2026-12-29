@@ -1,0 +1,12 @@
+---
+- name: Grundzustand auf allen Linux-Servern
+  hosts: linux
+  become: true
+  roles:
+    - role: basis
+
+- name: Webserver einrichten
+  hosts: web
+  become: true
+  roles:
+    - role: web

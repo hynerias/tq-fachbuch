@@ -1,0 +1,41 @@
+# promtool test rules regeln_test.yml
+rule_files: [regeln.yml]
+evaluation_interval: 1m
+tests:
+  - name: Kurzer Aussetzer weckt niemanden
+    interval: 30s
+    input_series:
+      - series: 'probe_success{job="von-aussen",instance="x"}'
+        values: '1 1 0 1 1 1 1 1'
+    alert_rule_test:
+      - {eval_time: 2m, alertname: FahrplanVonAussenWeg, exp_alerts: []}
+
+  - name: Zwei Minuten weg heisst Alarm
+    interval: 30s
+    input_series:
+      - series: 'probe_success{job="von-aussen",instance="x"}'
+        values: '1 1 0 0 0 0 0 0 0 0'
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: FahrplanVonAussenWeg
+        exp_alerts:
+          - exp_labels: {dringlichkeit: sofort, job: von-aussen, instance: x}
+            exp_annotations:
+              kurz: "Fahrgäste sehen keinen Fahrplan"
+              anleitung: "notfall/runbooks/fahrplan-weg.md"
+
+  - name: Platte laeuft voll
+    interval: 5m
+    input_series:
+      - series: 'node_filesystem_avail_bytes{mountpoint="/",instance="web01"}'
+        values: '30-0.25x120'
+      - series: 'node_filesystem_size_bytes{mountpoint="/",instance="web01"}'
+        values: '100x120'
+    alert_rule_test:
+      - eval_time: 9h
+        alertname: PlatteBaldVoll
+        exp_alerts:
+          - exp_labels: {dringlichkeit: morgen, mountpoint: "/", instance: web01}
+            exp_annotations:
+              kurz: "web01: Platte in weniger als vier Tagen voll"
+              anleitung: "notfall/runbooks/platte-voll.md"

@@ -1,0 +1,2 @@
+{"web01": {"ram_mb": 4096, "kerne": 2}, "web02": {"ram_mb": 2048, "kerne": 2},
+ "db01": {"ram_mb": 8192, "kerne": 4}, "test02": {"ram_mb": 1024, "kerne": 1}}

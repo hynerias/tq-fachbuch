@@ -1,0 +1,5 @@
+groups:
+  - name: brotzeit
+    rules:
+      - alert: CPU
+        expr: node_load1 > 0.5

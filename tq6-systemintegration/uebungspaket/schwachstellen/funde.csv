@@ -1,0 +1,7 @@
+nr;server;fund;vektor;ausgenutzt;von_aussen;korrektur
+1;web01;Webserver: Absturz durch praeparierte Anfrage;AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H;nein;ja;ja
+2;db01;Kernel: lokaler Benutzer wird root;AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H;nein;nein;ja
+3;druck01;Druckdienst: Code aus der Ferne;AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H;nein;nein;ja
+4;mail01;Webmail: Skript in Nachricht;AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N;ja;ja;ja
+5;erp01;Fernwartung: Code aus der Ferne;AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H;ja;ja;nein
+6;tafel01;Veraltete Verschluesselung;AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N;nein;nein;ja

@@ -1,0 +1,31 @@
+# Wer bekommt was, wie oft und wann nicht?
+route:
+  receiver: tagsueber
+  group_by: [alertname]
+  group_wait: 5s             # Labor. Betrieb: 30s
+  group_interval: 1m
+  repeat_interval: 4h
+  routes:
+    - matchers: ['dringlichkeit="sofort"']
+      receiver: bereitschaft
+    - matchers: ['dringlichkeit="morgen"']
+      receiver: tagsueber
+      active_time_intervals: [arbeitszeit]
+
+time_intervals:
+  - name: arbeitszeit
+    time_intervals:
+      - weekdays: ["monday:friday"]
+        times: [{start_time: "07:00", end_time: "17:00"}]
+        location: Europe/Berlin
+
+inhibit_rules:
+  # Ist der Fahrplan ganz weg, braucht niemand noch die Fehlerquote
+  - source_matchers: ['alertname="FahrplanVonAussenWeg"']
+    target_matchers: ['alertname="FahrplanVieleFehler"']
+
+receivers:
+  - name: bereitschaft
+    webhook_configs: [{url: "http://melder:8000/bereitschaft"}]
+  - name: tagsueber
+    webhook_configs: [{url: "http://melder:8000/tagsueber"}]

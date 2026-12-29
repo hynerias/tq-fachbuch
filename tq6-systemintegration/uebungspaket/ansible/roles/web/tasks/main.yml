@@ -1,0 +1,32 @@
+---
+- name: NGINX installieren
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+
+- name: Konfiguration ablegen
+  ansible.builtin.template:
+    src: seite.conf.j2
+    dest: /etc/nginx/sites-available/default
+    owner: root
+    group: root
+    mode: "0644"
+  notify: NGINX neu laden
+
+- name: Konfiguration prüfen
+  ansible.builtin.command: nginx -t
+  changed_when: false
+
+- name: Fahrplanseite erzeugen
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: NGINX starten und beim Hochfahren aktivieren
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true

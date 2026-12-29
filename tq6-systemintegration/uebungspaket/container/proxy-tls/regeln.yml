@@ -1,0 +1,24 @@
+http:
+  routers:
+    buchung:
+      rule: "Host(`buchung.localhost`) && !Path(`/metrics`)"
+      entryPoints: [websicher]
+      service: fahrplan
+      middlewares: [kopfzeilen, bremse]
+      tls: {}
+  services:
+    fahrplan:
+      loadBalancer:
+        healthCheck: {path: /bereit, interval: 5s}
+        servers:
+          - url: "http://fahrplan:8080"
+  middlewares:
+    kopfzeilen:
+      headers: {stsSeconds: 31536000, contentTypeNosniff: true}
+    bremse:
+      rateLimit: {average: 20, burst: 40}
+tls:
+  certificates:
+    - {certFile: /zert/server.crt, keyFile: /zert/server.key}
+  options:
+    default: {minVersion: VersionTLS12}

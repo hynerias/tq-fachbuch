@@ -1,0 +1,11 @@
+dienst;prozess;schaden_4h;schaden_24h;schaden_72h;mtpd_h;rto_h;rpo_min;braucht;dauer_min
+netz;Grundlage;0;0;0;4;1;1440;;30
+dns;Grundlage;0;0;0;4;1;1440;netz;15
+verzeichnis;Anmeldung;500;4000;15000;8;2;60;netz,dns;40
+hypervisor;Grundlage;0;0;0;4;1;1440;netz;30
+db;Buchung und Kasse;3000;22000;90000;8;4;15;hypervisor,dns;45
+buchung;Fahrkarten im Internet;2500;18000;75000;12;4;15;db;20
+kasse;Fahrkarten am Terminal;4000;26000;95000;4;3;15;db,verzeichnis;25
+mail;Schriftverkehr;100;1500;12000;48;24;240;verzeichnis,hypervisor;60
+dateien;Verwaltung;50;800;9000;72;24;1440;verzeichnis,hypervisor;90
+erp;Buchhaltung;0;1000;14000;72;48;1440;verzeichnis,hypervisor;120

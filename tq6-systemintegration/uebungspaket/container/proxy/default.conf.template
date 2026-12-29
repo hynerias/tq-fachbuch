@@ -1,0 +1,17 @@
+server {
+    listen 8080;
+    server_tokens off;
+    add_header X-Content-Type-Options nosniff always;
+    # Den Namen alle 5 Sekunden neu aufloesen. Sonst merkt sich nginx die alte
+    # Adresse und antwortet nach einem Neustart des Dienstes mit 502.
+    resolver ${NGINX_LOCAL_RESOLVERS} valid=5s;
+    set $ziel http://fahrplan:8080;
+    location / {
+        proxy_pass $ziel;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_connect_timeout 2s;
+    }
+    location = /metrics { return 404; }
+}

@@ -1,0 +1,19 @@
+---
+# Testet die Rolle gegen den Laborserver test01
+driver:
+  name: default
+  options:
+    managed: false
+    ansible_connection_options:
+      ansible_connection: ssh
+      ansible_user: automatik
+platforms:
+  - name: test01
+provisioner:
+  name: ansible
+  env:
+    ANSIBLE_ROLES_PATH: ../../../
+verifier:
+  name: ansible
+scenario:
+  test_sequence: [syntax, converge, idempotence, verify]

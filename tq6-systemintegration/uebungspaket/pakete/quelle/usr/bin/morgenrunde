@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Prueft Platz und Dienste auf diesem Server. Exit-Code 0 = alles gut, 1 = ansehen.
+set -uo pipefail
+grenze="${1:-90}"
+fehler=0
+belegt=$(df --output=pcent / | tail -1 | tr -dc '0-9')
+if [ "$belegt" -ge "$grenze" ]; then
+  echo "ANSEHEN  Platte zu ${belegt}% voll"; fehler=1
+else
+  echo "OK       Platte zu ${belegt}% voll"
+fi
+if [ -d /run/systemd/system ]; then
+  kaputt=$(systemctl list-units --failed --no-legend --plain | wc -l)
+  if [ "$kaputt" -gt 0 ]; then echo "ANSEHEN  ${kaputt} Dienste gescheitert"; fehler=1; else echo "OK       alle Dienste laufen"; fi
+fi
+exit "$fehler"

@@ -1,0 +1,7 @@
+FROM debian:latest
+COPY . /app
+RUN apt-get update
+RUN apt-get install -y python3 python3-pip build-essential git vim
+RUN pip install --break-system-packages psycopg[binary] redis prometheus-client
+ENV DB_KENNWORT=Sommer2029
+CMD python3 /app/fahrplan.py

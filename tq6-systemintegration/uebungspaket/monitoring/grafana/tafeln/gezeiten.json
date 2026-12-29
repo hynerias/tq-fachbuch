@@ -1,0 +1,50 @@
+{
+  "uid": "gezeiten",
+  "title": "Der Takt",
+  "tags": [
+    "norderpriel"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "time": {
+    "from": "now-5d",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Paketverlust zu gerda",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 12
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "avg_over_time(paketverlust_anteil{instance=\"gerda\"}[30m])",
+          "legendFormat": "gerda"
+        },
+        {
+          "refId": "B",
+          "expr": "avg_over_time(paketverlust_anteil{instance=\"web01\"}[30m])",
+          "legendFormat": "web01"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {}
+    }
+  ]
+}

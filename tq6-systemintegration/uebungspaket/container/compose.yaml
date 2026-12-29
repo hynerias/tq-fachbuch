@@ -1,0 +1,77 @@
+name: fahrplan
+
+services:
+  proxy:
+    environment:
+      NGINX_ENTRYPOINT_LOCAL_RESOLVERS: "1"
+    image: docker.io/library/nginx:alpine
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: ["./proxy/default.conf.template:/etc/nginx/templates/default.conf.template:ro,Z"]
+    networks: [vorn]
+    depends_on:
+      fahrplan: {condition: service_healthy}
+    restart: unless-stopped
+
+  fahrplan:
+    build: ./app
+    image: localhost/fahrplan:1.0.0
+    environment:
+      DB_HOST: db
+      CACHE_HOST: cache
+      DB_KENNWORT_DATEI: /etc/fahrplan/db_kennwort
+    volumes: ["./geheim/db_kennwort.txt:/etc/fahrplan/db_kennwort:ro"]
+    networks: [vorn, hinten]
+    depends_on:
+      db: {condition: service_healthy}
+      cache: {condition: service_started}
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://localhost:8080/bereit', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 100
+    restart: unless-stopped
+
+  db:
+    image: docker.io/library/postgres:17-alpine
+    environment:
+      POSTGRES_DB: fahrplan
+      POSTGRES_USER: fahrplan
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_kennwort
+    secrets: [db_kennwort]
+    volumes:
+      - dbdaten:/var/lib/postgresql/data
+      - ./db/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro,Z
+    networks: [hinten]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fahrplan -d fahrplan"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    mem_limit: 256m
+    restart: unless-stopped
+
+  cache:
+    image: docker.io/library/redis:7-alpine
+    command: ["redis-server", "--save", "", "--maxmemory", "32mb", "--maxmemory-policy", "allkeys-lru"]
+    networks: [hinten]
+    mem_limit: 64m
+    restart: unless-stopped
+
+networks:
+  vorn:
+  hinten:
+    internal: true
+
+volumes:
+  dbdaten:
+
+secrets:
+  db_kennwort:
+    file: ./geheim/db_kennwort.txt

@@ -121,6 +121,35 @@ mvn dependency:copy-dependencies -DoutputDirectory=lib
 
 Alles Weitere steht in der `LIESMICH.txt` im Paket. Die Prüfsumme des Downloads steht in [dieser Datei](tq5-anwendungsentwicklung/TQ5_Uebungspaket.zip.sha256).
 
+## Teilqualifikation 6, Fachrichtung Systemintegration
+
+**[Übungspaket herunterladen (ZIP)](https://github.com/hynerias/tq-fachbuch/raw/main/tq6-systemintegration/TQ6_Uebungspaket.zip)**
+
+| Datei oder Ordner | Inhalt | Kapitel |
+| --- | --- | --- |
+| `inventar/`, `wirtschaft/` | Bestand abgleichen, Zeiten und Kosten rechnen | 1 bis 4 |
+| `ansible/` | Übungslabor mit fünf Containern, Playbooks, Härtung, Patchrunde | 6 bis 12, 22, 23 |
+| `installation/`, `pakete/` | Antwortdateien, eigene Pakete und Paketquelle | 9, 10 |
+| `container/` | Fahrplandienst als Stapel, Registry, Proxy mit TLS | 13 bis 17 |
+| `monitoring/`, `logs/` | Prometheus, Grafana, Loki und ein erfundenes Protokoll | 18 bis 21 |
+| `schwachstellen/`, `backup/`, `notfall/` | Funde ordnen, sichern, Notfall üben | 24 bis 27 |
+| `service/`, `doku/` | Vorgänge auswerten, CMDB und Handbuch | 28, 29 |
+| `uebungsprojekt/`, `loesungen/` | Übungsprojekt Bäckerei Knust mit Lösung | 30 |
+
+Die Dateien liegen auch [einzeln hier](tq6-systemintegration/uebungspaket).
+
+### Einrichten
+
+Unter Linux mit Podman, im entpackten Ordner `TQ6_Uebungspaket`:
+
+```bash
+ansible/labor/start.sh
+podman exec -it leit bash
+ansible all -m ping
+```
+
+Alles Weitere steht in der `LIESMICH.txt` im Paket. Die Prüfsumme des Downloads steht in [dieser Datei](tq6-systemintegration/TQ6_Uebungspaket.zip.sha256).
+
 ## Bitte beachten
 
 - Alle Personen, Firmen und Vorgänge sind erfunden. Die Telefonnummern beginnen nach der Vorwahl mit 0 und können deshalb niemandem gehören.

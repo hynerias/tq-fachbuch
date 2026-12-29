@@ -1,0 +1,14 @@
+---
+- name: Ergebnis von außen prüfen
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Gesundheitsseite abrufen
+      ansible.builtin.uri:
+        url: http://localhost/gesund
+        return_content: true
+      register: antwort
+
+    - name: Inhalt prüfen
+      ansible.builtin.assert:
+        that: "'OK' in antwort.content"

@@ -1,0 +1,6 @@
+---
+- name: Rolle anwenden
+  hosts: all
+  become: true
+  roles:
+    - role: web

@@ -1,0 +1,7 @@
+- hosts: all
+  tasks:
+    - shell: apt-get update && apt-get install -y nginx
+    - shell: echo "BACKZEIT=3" >> /etc/brotzeit.conf
+    - shell: echo "DB_KENNWORT=semmel2019" >> /etc/brotzeit.conf
+    - shell: chmod 777 /etc/brotzeit.conf
+    - shell: systemctl restart nginx

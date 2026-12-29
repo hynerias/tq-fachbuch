@@ -1,0 +1,47 @@
+---
+- name: Neue Konfiguration mit Rückweg
+  hosts: web
+  become: true
+  serial: 1
+  max_fail_percentage: 0
+  vars:
+    datei: /etc/nginx/conf.d/grenzen.conf
+    inhalt: "client_max_body_size 20m;\n"
+  tasks:
+    - name: Ändern, prüfen und bei Fehlern zurücknehmen
+      block:
+        - name: Konfiguration ablegen
+          ansible.builtin.copy:
+            dest: "{{ datei }}"
+            content: "{{ inhalt }}"
+            mode: "0644"
+            backup: true
+          register: neu
+
+        - name: Konfiguration prüfen
+          ansible.builtin.command: nginx -t
+          changed_when: false
+
+        - name: NGINX neu laden # noqa: no-handler
+          ansible.builtin.service:
+            name: nginx
+            state: reloaded
+          when: neu is changed
+      rescue:
+        - name: Alte Fassung zurückholen
+          ansible.builtin.copy:
+            src: "{{ neu.backup_file }}"
+            dest: "{{ datei }}"
+            remote_src: true
+            mode: "0644"
+          when: neu.backup_file is defined
+
+        - name: Neue Datei entfernen, wenn es keine alte gab
+          ansible.builtin.file:
+            path: "{{ datei }}"
+            state: absent
+          when: neu.backup_file is not defined
+
+        - name: Lauf als gescheitert melden
+          ansible.builtin.fail:
+            msg: "Konfiguration abgelehnt, alter Stand ist wiederhergestellt."

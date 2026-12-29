@@ -1,0 +1,45 @@
+groups:
+  - name: vorberechnet
+    rules:
+      - record: job:fahrplan_fehlerquote:rate5m
+        expr: |
+          sum(rate(fahrplan_anfragen_total{code=~"5.."}[5m]))
+            / sum(rate(fahrplan_anfragen_total[5m]))
+
+  - name: symptome
+    rules:
+      - alert: FahrplanVonAussenWeg
+        expr: probe_success{job="von-aussen"} == 0
+        for: 1m
+        labels: {dringlichkeit: sofort}
+        annotations:
+          kurz: "Fahrgäste sehen keinen Fahrplan"
+          anleitung: "notfall/runbooks/fahrplan-weg.md"
+
+      - alert: FahrplanVieleFehler
+        expr: job:fahrplan_fehlerquote:rate5m > 0.05
+        for: 2m
+        labels: {dringlichkeit: sofort}
+        annotations:
+          kurz: "{{ $value | humanizePercentage }} der Anfragen scheitern"
+          anleitung: "notfall/runbooks/fahrplan-weg.md"
+
+  - name: vorsorge
+    rules:
+      - alert: PlatteBaldVoll
+        expr: |
+          predict_linear(node_filesystem_avail_bytes{mountpoint="/"}[6h], 4*24*3600) < 0
+            and node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"} < 0.4
+        for: 1h
+        labels: {dringlichkeit: morgen}
+        annotations:
+          kurz: "{{ $labels.instance }}: Platte in weniger als vier Tagen voll"
+          anleitung: "notfall/runbooks/platte-voll.md"
+
+      - alert: ZielAntwortetNicht
+        expr: up == 0
+        for: 5m
+        labels: {dringlichkeit: morgen}
+        annotations:
+          kurz: "{{ $labels.job }}/{{ $labels.instance }} liefert keine Werte"
+          anleitung: "notfall/runbooks/ziel-weg.md"

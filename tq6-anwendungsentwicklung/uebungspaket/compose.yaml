@@ -1,0 +1,16 @@
+# Datenbanken zum Üben für die Kapitel 19, 20 und 34. Nur von diesem Rechner aus erreichbar.
+#   docker compose up -d --wait        (mit Podman: podman compose up -d)
+#   docker compose down                Daten sind danach weg, das ist Absicht
+name: tq6-uebung
+services:
+  postgres:
+    image: docker.io/library/postgres:18-alpine
+    environment: { POSTGRES_PASSWORD: nur-zum-ueben, POSTGRES_DB: prisma }
+    ports: ["127.0.0.1:55432:5432"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres"], interval: 2s, retries: 15 }
+  mongo:
+    image: docker.io/library/mongo:8
+    ports: ["127.0.0.1:57017:27017"]
+  redis:
+    image: docker.io/library/redis:8-alpine
+    ports: ["127.0.0.1:56379:6379"]

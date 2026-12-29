@@ -1,0 +1,9 @@
+{
+  "name": "alte-pakete",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Absichtlich veraltet, zum Ueben von npm audit",
+  "dependencies": {
+    "lodash": "^4.17.15"
+  }
+}

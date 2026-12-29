@@ -1,0 +1,3 @@
+Legen Sie in diesem Ordner eine Datei namens db_passwort an.
+Hinein kommt nur das Kennwort, das Sie sich ausdenken.
+Die Datei steht in .gitignore und gehört in kein Repository.

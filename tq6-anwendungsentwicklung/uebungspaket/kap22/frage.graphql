@@ -1,0 +1,6 @@
+{
+  bestellungen(filiale: "jork", erste: 50) {
+    nr
+    positionen { stueck torte { name } }
+  }
+}

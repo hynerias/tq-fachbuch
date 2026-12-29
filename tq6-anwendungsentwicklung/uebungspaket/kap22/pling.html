@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kapitel 22: Pling</title>
+</head>
+<body>
+  <main>
+    <h1>Bestellungen in Jork</h1>
+    <p>Öffnen Sie diese Seite in zwei Fenstern und drücken Sie in einem auf den Knopf.</p>
+    <button type="button" id="bestellen">Eine Torte bestellen</button>
+    <p id="stand" role="status">Verbindung wird aufgebaut</p>
+    <ul id="liste"></ul>
+  </main>
+  <script type="module">
+    const liste = document.querySelector("#liste");
+    const stand = document.querySelector("#stand");
+    function zeigeNeu({ torte, um }) {
+      const zeile = document.createElement("li");
+      zeile.textContent = `Pling! ${torte}, ${um}`;
+      liste.prepend(zeile);
+    }
+    const listeNeuLaden = () => { stand.textContent = "verbunden"; };
+
+    const quelle = new EventSource("/v1/filialen/jork/ereignisse");
+    quelle.addEventListener("bestellung", (e) => zeigeNeu(JSON.parse(e.data)));
+    quelle.addEventListener("open", () => listeNeuLaden());
+    quelle.addEventListener("error", () => { stand.textContent = "unterbrochen, versuche es wieder"; });
+
+    document.querySelector("#bestellen")
+      .addEventListener("click", () => fetch("/bestellen", { method: "POST" }));
+  </script>
+</body>
+</html>

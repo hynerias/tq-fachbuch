@@ -150,6 +150,36 @@ ansible all -m ping
 
 Alles Weitere steht in der `LIESMICH.txt` im Paket. Die Prüfsumme des Downloads steht in [dieser Datei](tq6-systemintegration/TQ6_Uebungspaket.zip.sha256).
 
+## Teilqualifikation 6, Fachrichtung Anwendungsentwicklung
+
+**[Übungspaket herunterladen (ZIP)](https://github.com/hynerias/tq-fachbuch/raw/main/tq6-anwendungsentwicklung/TQ6_Uebungspaket.zip)**
+
+| Datei | Inhalt | Kapitel |
+| --- | --- | --- |
+| `kap01` bis `kap07` | Protokoll der alten Website, Lieferschein in Java, Gestaltungswerte, Architekturentscheidung, barrierefreies Formular, Löschlauf | 1 bis 7 |
+| `kap08` bis `kap16` | HTML, CSS, Sass, Tailwind, JavaScript, TypeScript, React, Seiten auf Vorrat | 8 bis 16 |
+| `kap17` bis `kap22` | Express, FastAPI, Zod, Pydantic, PostgreSQL, Prisma, MongoDB, REST, GraphQL, Server-Sent Events | 17 bis 22 |
+| `kap23` bis `kap26` | Anmeldung, Rechte, Abwehr von Angriffen, Verschlüsselung | 23 bis 26 |
+| `kap27` bis `kap30` | NGINX, Container, Pipeline, Umschalten unter Last | 27 bis 30 |
+| `kap31` bis `kap37` | Tests, Ladezeit, Zwischenspeicher, Protokolle, alte Pakete, Dokumentation | 31 bis 37 |
+| `kap38` | Übungsprojekt Repair-Café, mit absichtlich fehlerhaftem Entwurf | 38 |
+| `compose.yaml` | Datenbanken zum Üben | 19, 20, 34 |
+| `LIESMICH.txt` | Anleitung für alle Beispiele | alle |
+
+Die Dateien liegen auch [einzeln hier](tq6-anwendungsentwicklung/uebungspaket).
+
+### Einrichten
+
+Sie brauchen Node.js ab Fassung 22.18. Für einzelne Kapitel kommen Python, Java oder Docker dazu.
+
+```sh
+npm ci
+npm test
+npm run seiten
+```
+
+Alles Weitere steht in der `LIESMICH.txt` im Paket. Die Prüfsumme des Downloads steht in [dieser Datei](tq6-anwendungsentwicklung/TQ6_Uebungspaket.zip.sha256).
+
 ## Bitte beachten
 
 - Alle Personen, Firmen und Vorgänge sind erfunden. Die Telefonnummern beginnen nach der Vorwahl mit 0 und können deshalb niemandem gehören.

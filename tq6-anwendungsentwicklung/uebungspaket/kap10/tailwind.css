@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@theme {
+  --color-kruste: #7a3e12;
+  --color-kruste-dunkel: #5c2e0c;
+  --color-creme: #fff8ee;
+}

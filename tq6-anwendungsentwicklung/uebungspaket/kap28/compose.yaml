@@ -1,0 +1,30 @@
+# Kapitel 28. Vorher: ein Kennwort in die Datei geheim/db_passwort schreiben.
+name: tq6-hansen
+services:
+  web:
+    image: docker.io/library/nginx:1.30-alpine
+    ports: ["127.0.0.1:8088:80"]
+    volumes: ["./nginx:/etc/nginx/conf.d:ro,Z"]
+    depends_on: { shop: { condition: service_healthy } }
+  shop:
+    build: ./shop
+    environment:
+      DATABASE_URL: postgresql://shop@db:5432/shop
+      REDIS_URL: redis://redis:6379
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/gesund"]
+      interval: 5s
+      retries: 5
+    depends_on: { db: { condition: service_healthy } }
+  db:
+    image: docker.io/library/postgres:18-alpine
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_passwort
+    secrets: [db_passwort]
+    volumes: ["dbdaten:/var/lib/postgresql"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U shop"], interval: 3s, retries: 10 }
+  redis:
+    image: docker.io/library/redis:8-alpine
+volumes: { dbdaten: {} }
+secrets: { db_passwort: { file: ./geheim/db_passwort } }

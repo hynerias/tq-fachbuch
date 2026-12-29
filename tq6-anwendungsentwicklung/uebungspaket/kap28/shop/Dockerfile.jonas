@@ -1,0 +1,6 @@
+# Der erste Versuch von Jonas. Bauen Sie beide und vergleichen Sie die Größe.
+FROM docker.io/library/node:26
+WORKDIR /app
+COPY . .
+RUN npm install && npm run build
+CMD ["npm", "start"]

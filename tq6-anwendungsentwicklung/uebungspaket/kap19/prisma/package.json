@@ -1,0 +1,24 @@
+{
+  "name": "tq6-kap19-prisma",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "einrichten": "prisma contract emit && prisma db migrate",
+    "probe": "tsx src/probe.ts"
+  },
+  "dependencies": {
+    "@prisma/orm-family-sql": "^8.0.1",
+    "@prisma/orm-framework": "^8.0.1",
+    "@prisma/orm-postgres": "^8.0.1",
+    "@prisma/orm-target-postgres": "^8.0.1",
+    "@prisma/orm-toolchain": "^8.0.1",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1",
+    "prisma": "^8.0.1",
+    "temporal-polyfill": "^1.0.9",
+    "tsx": "^4.23.16"
+  }
+}

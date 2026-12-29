@@ -1,0 +1,16 @@
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+test-results/
+playwright-report/
+coverage/
+dist/
+dist-ssr/
+kap10/aus/
+kap27/nginx/*.pem
+kap27/nginx/upstream.alt
+kap28/geheim/db_passwort
+kap33/bild/
+meine-loesung/

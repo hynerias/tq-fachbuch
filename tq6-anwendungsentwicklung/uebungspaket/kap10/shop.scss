@@ -1,0 +1,15 @@
+@use "sass:map";
+@use "tokens" as t;
+
+.karte {
+  padding: map.get(t.$abstaende, "m");
+
+  &__titel { font-weight: 700; }
+  &--ausverkauft { opacity: 0.6; }
+
+  @include t.ab(48rem) { padding: map.get(t.$abstaende, "l"); }
+}
+
+@each $name, $wert in t.$abstaende {
+  .abstand-#{$name} { margin-block: $wert; }
+}

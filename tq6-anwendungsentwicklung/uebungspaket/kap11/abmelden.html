@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kapitel 11: Alles auf einmal abmelden</title>
+</head>
+<body>
+  <main>
+    <h1>Alles auf einmal abmelden</h1>
+    <p>Ändern Sie die Größe des Fensters. Drücken Sie dann den Knopf und versuchen Sie es noch einmal.</p>
+    <p role="status">Neu gezeichnet: <output id="zahl">0</output></p>
+    <button type="button" id="weg">Ansicht verlassen</button>
+  </main>
+  <script type="module">
+    const zahl = document.querySelector("#zahl");
+    const neuZeichnen = () => { zahl.textContent = Number(zahl.textContent) + 1; };
+    const nachladen = () => console.log("wieder online");
+
+    const abmelden = new AbortController();
+    const { signal } = abmelden;
+
+    window.addEventListener("resize", neuZeichnen, { signal });
+    window.addEventListener("online", nachladen, { signal });
+
+    // wenn die Ansicht verschwindet:
+    document.querySelector("#weg").addEventListener("click", () => {
+      abmelden.abort();
+    });
+  </script>
+</body>
+</html>

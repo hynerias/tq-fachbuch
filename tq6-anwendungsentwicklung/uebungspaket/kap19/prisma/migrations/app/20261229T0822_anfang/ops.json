@@ -1,0 +1,567 @@
+[
+  {
+    "id": "schema.public",
+    "label": "Create schema \"public\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "Create schema \"public\"",
+        "sql": "CREATE SCHEMA IF NOT EXISTS \"public\"",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "table.Bestand",
+    "label": "Create table \"Bestand\"",
+    "summary": "Creates table \"Bestand\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Bestand"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Bestand\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Bestand\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Bestand\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Bestand\"",
+        "sql": "CREATE TABLE \"public\".\"Bestand\" (\n  \"frei\" int4 NOT NULL,\n  \"tag\" date NOT NULL,\n  \"torteId\" text NOT NULL,\n  PRIMARY KEY (\"torteId\", \"tag\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Bestand\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Bestand\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Bestand\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Bestellung",
+    "label": "Create table \"Bestellung\"",
+    "summary": "Creates table \"Bestellung\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Bestellung"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Bestellung\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Bestellung\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Bestellung\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Bestellung\"",
+        "sql": "CREATE TABLE \"public\".\"Bestellung\" (\n  \"abholtag\" date NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"name\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Bestellung\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Bestellung\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Bestellung\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Position",
+    "label": "Create table \"Position\"",
+    "summary": "Creates table \"Position\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Position"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Position\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Position\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Position\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Position\"",
+        "sql": "CREATE TABLE \"public\".\"Position\" (\n  \"bestellungId\" int4 NOT NULL,\n  \"cent\" int4 NOT NULL,\n  \"stueck\" int4 NOT NULL,\n  \"torteId\" text NOT NULL,\n  PRIMARY KEY (\"bestellungId\", \"torteId\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Position\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Position\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Position\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Torte",
+    "label": "Create table \"Torte\"",
+    "summary": "Creates table \"Torte\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Torte"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Torte\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Torte\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Torte\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Torte\"",
+        "sql": "CREATE TABLE \"public\".\"Torte\" (\n  \"cent\" int4 NOT NULL,\n  \"id\" text NOT NULL,\n  \"name\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Torte\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Torte\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Torte\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.Bestand.Bestand_torteId_idx_87d12538",
+    "label": "Create index \"Bestand_torteId_idx_87d12538\" on \"Bestand\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Bestand_torteId_idx_87d12538",
+        "table": "Bestand"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Bestand_torteId_idx_87d12538\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Bestand_torteId_idx_87d12538\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Bestand_torteId_idx_87d12538\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Bestand_torteId_idx_87d12538\"",
+        "sql": "CREATE INDEX \"Bestand_torteId_idx_87d12538\" ON \"public\".\"Bestand\" (\"torteId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Bestand_torteId_idx_87d12538\" exists on \"Bestand\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Bestand_torteId_idx_87d12538\"",
+          "i",
+          "I",
+          "\"public\".\"Bestand\"",
+          "btree",
+          "[\"torteId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Bestellung.Bestellung_abholtag_idx_d00cdfac",
+    "label": "Create index \"Bestellung_abholtag_idx_d00cdfac\" on \"Bestellung\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Bestellung_abholtag_idx_d00cdfac",
+        "table": "Bestellung"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Bestellung_abholtag_idx_d00cdfac\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Bestellung_abholtag_idx_d00cdfac\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Bestellung_abholtag_idx_d00cdfac\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Bestellung_abholtag_idx_d00cdfac\"",
+        "sql": "CREATE INDEX \"Bestellung_abholtag_idx_d00cdfac\" ON \"public\".\"Bestellung\" (\"abholtag\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Bestellung_abholtag_idx_d00cdfac\" exists on \"Bestellung\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Bestellung_abholtag_idx_d00cdfac\"",
+          "i",
+          "I",
+          "\"public\".\"Bestellung\"",
+          "btree",
+          "[\"abholtag\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Position.Position_bestellungId_idx_3f9f52bd",
+    "label": "Create index \"Position_bestellungId_idx_3f9f52bd\" on \"Position\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Position_bestellungId_idx_3f9f52bd",
+        "table": "Position"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Position_bestellungId_idx_3f9f52bd\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Position_bestellungId_idx_3f9f52bd\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Position_bestellungId_idx_3f9f52bd\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Position_bestellungId_idx_3f9f52bd\"",
+        "sql": "CREATE INDEX \"Position_bestellungId_idx_3f9f52bd\" ON \"public\".\"Position\" (\"bestellungId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Position_bestellungId_idx_3f9f52bd\" exists on \"Position\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Position_bestellungId_idx_3f9f52bd\"",
+          "i",
+          "I",
+          "\"public\".\"Position\"",
+          "btree",
+          "[\"bestellungId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Position.Position_torteId_idx_87d12538",
+    "label": "Create index \"Position_torteId_idx_87d12538\" on \"Position\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Position_torteId_idx_87d12538",
+        "table": "Position"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Position_torteId_idx_87d12538\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Position_torteId_idx_87d12538\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Position_torteId_idx_87d12538\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Position_torteId_idx_87d12538\"",
+        "sql": "CREATE INDEX \"Position_torteId_idx_87d12538\" ON \"public\".\"Position\" (\"torteId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Position_torteId_idx_87d12538\" exists on \"Position\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Position_torteId_idx_87d12538\"",
+          "i",
+          "I",
+          "\"public\".\"Position\"",
+          "btree",
+          "[\"torteId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Bestand.Bestand_torteId_fkey",
+    "label": "Add foreign key \"Bestand_torteId_fkey\" on \"Bestand\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Bestand_torteId_fkey",
+        "table": "Bestand"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Bestand_torteId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Bestand_torteId_fkey",
+          "public",
+          "\"public\".\"Bestand\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Bestand_torteId_fkey\" on \"Bestand\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Bestand_torteId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Bestand\"\nADD CONSTRAINT \"Bestand_torteId_fkey\"\nFOREIGN KEY (\"torteId\")\nREFERENCES \"public\".\"Torte\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Bestand_torteId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Bestand_torteId_fkey",
+          "public",
+          "\"public\".\"Bestand\"",
+          "f",
+          "[\"torteId\"]",
+          "\"public\".\"Torte\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Position.Position_bestellungId_fkey",
+    "label": "Add foreign key \"Position_bestellungId_fkey\" on \"Position\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Position_bestellungId_fkey",
+        "table": "Position"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Position_bestellungId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Position_bestellungId_fkey",
+          "public",
+          "\"public\".\"Position\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Position_bestellungId_fkey\" on \"Position\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Position_bestellungId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Position\"\nADD CONSTRAINT \"Position_bestellungId_fkey\"\nFOREIGN KEY (\"bestellungId\")\nREFERENCES \"public\".\"Bestellung\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Position_bestellungId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Position_bestellungId_fkey",
+          "public",
+          "\"public\".\"Position\"",
+          "f",
+          "[\"bestellungId\"]",
+          "\"public\".\"Bestellung\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Position.Position_torteId_fkey",
+    "label": "Add foreign key \"Position_torteId_fkey\" on \"Position\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Position_torteId_fkey",
+        "table": "Position"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Position_torteId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Position_torteId_fkey",
+          "public",
+          "\"public\".\"Position\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Position_torteId_fkey\" on \"Position\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Position_torteId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Position\"\nADD CONSTRAINT \"Position_torteId_fkey\"\nFOREIGN KEY (\"torteId\")\nREFERENCES \"public\".\"Torte\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Position_torteId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Position_torteId_fkey",
+          "public",
+          "\"public\".\"Position\"",
+          "f",
+          "[\"torteId\"]",
+          "\"public\".\"Torte\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  }
+]

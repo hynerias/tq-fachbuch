@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kapitel 6: Knopf und Feld</title>
+  <style>
+    body { font: 1.125rem/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 60rem; padding: 0 1rem; color: #2b1a0d; }
+    :focus-visible { outline: 3px solid #1a5fb4; outline-offset: 2px; }
+    .btn { display: inline-block; background: #7a3e12; color: #fff; border: 0; padding: 0.75rem; }
+    [aria-invalid="true"] { border: 3px solid #a40000; }
+    #abholtag-fehler { color: #a40000; }
+    /* für alle unsichtbar, für Screenreader da */
+    .nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Barrierefrei: Knopf und Feld</h1>
+    <p>Legen Sie die Maus weg und bedienen Sie die Seite nur mit der Tabulatortaste.</p>
+    <h2>Der Suchknopf</h2>
+    <!-- vorher: Die Stimme sagt nur etwas wie „Knopf“ oder gar nichts. -->
+    <div class="btn" onclick="suche()"><img src="lupe.svg"></div>
+
+    <!-- nachher: „Suchen, Schalter“ -->
+    <button type="submit" class="btn">
+      <img src="lupe.svg" alt="">
+      <span class="nur-vorlesen">Suchen</span>
+    </button>
+    <h2>Das Formularfeld</h2>
+    <label for="abholtag">Abholtag</label>
+    <p id="abholtag-hilfe">Torten brauchen zwei Tage Vorlauf.</p>
+    <input id="abholtag" name="abholtag" type="date" required
+           aria-describedby="abholtag-hilfe abholtag-fehler" aria-invalid="true">
+    <p id="abholtag-fehler">
+      Am Sonntag, 19. Mai, ist geschlossen. Bitte wählen Sie einen anderen Tag.
+    </p>
+  </main>
+</body>
+</html>
